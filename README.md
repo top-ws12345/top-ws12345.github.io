@@ -34,6 +34,8 @@
   - [templates/post-template.md](templates/post-template.md)：进阶技术文章骨架
   - [templates/skill-template.md](templates/skill-template.md)：嵌入式 AI Agent Skill 通用骨架
   - [templates/architecture-registry.yml](templates/architecture-registry.yml)：嵌入式分层架构登记表最小模板
+  - [templates/html-dict-template.html](templates/html-dict-template.html)：零外链离线交互式 HTML 工程字典通用骨架
+  - [templates/check-gates-skeleton.py](templates/check-gates-skeleton.py)：嵌入式静态治理门禁与 `--check` 生成器最小骨架
 
 ## 发布前自检
 

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嵌入式工程离线交互字典模板（零外链单文件）</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-alt: #162033;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --plan: #a78bfa;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi-label { font-size: 12px; color: var(--muted); }
+  .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+  .bar-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 18px; }
+  .bar-track { display: flex; height: 28px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-seg { cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #0f172a; transition: opacity .15s; white-space: nowrap; overflow: hidden; }
+  .bar-seg:hover { opacity: .85; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+  input, select, button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px;
+  }
+  input { flex: 1 1 260px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .lookup-msg { font-size: 13px; padding: 8px 12px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--border); margin-bottom: 14px; display: none; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-alt); color: var(--muted); font-weight: 600; }
+  tr:hover { background: rgba(56, 189, 248, 0.08); }
+  tr.hl { outline: 2px solid var(--accent); background: rgba(56, 189, 248, 0.16); }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .b-ok { background: rgba(34,197,94,.2); color: var(--ok); }
+  .b-warn { background: rgba(245,158,11,.2); color: var(--warn); }
+  .b-plan { background: rgba(167,139,250,.2); color: var(--plan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="pageTitle"></h1>
+  <div class="subtitle" id="pageSub"></div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="bar-box">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">容量与区间分布（点击色块高亮对应条目）</div>
+    <div class="bar-track" id="barTrack"></div>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchBox" type="text" placeholder="按名称、用途、标签过滤，或输入十六进制地址反查（如 0x08030000）">
+    <select id="statusFilter">
+      <option value="all">全部状态</option>
+      <option value="done">已实现</option>
+      <option value="warn">容量预警</option>
+      <option value="plan">规划中</option>
+    </select>
+    <button id="btnClear" type="button">重置筛选</button>
+  </div>
+
+  <div class="lookup-msg" id="lookupMsg"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>标识</th>
+        <th>起始地址</th>
+        <th>结束地址</th>
+        <th>大小 (KiB)</th>
+        <th>状态</th>
+        <th>用途与约束</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+// 单一数据区：手工维护或由生成脚本（如 gen_dict.py）整体替换，所有示例均为脱敏教学数据
+const DICT_DATA = {
+  title: "嵌入式存储分区离线字典（示例模板）",
+  subtitle: "零外链单文件模板 | 支持关键词检索、十六进制地址反查与一键复制表达式",
+  totalKiB: 4096,
+  items: [
+    { id: "BOOTLOADER", start: 0x08000000, sizeKiB: 128,  status: "plan", color: "#94a3b8", desc: "只读引导区，负责校验与切换 A/B 槽" },
+    { id: "OTA_CTRL",   start: 0x08020000, sizeKiB: 64,   status: "plan", color: "#a78bfa", desc: "A/B 启动状态与试跑回滚元数据（双槽）" },
+    { id: "APP_SLOT_A", start: 0x08030000, sizeKiB: 1536, status: "done", color: "#38bdf8", desc: "主应用固件 A 槽（含镜像校验头）" },
+    { id: "APP_SLOT_B", start: 0x081B0000, sizeKiB: 1536, status: "plan", color: "#60a5fa", desc: "备份应用固件 B 槽（对称互备）" },
+    { id: "SUB_OTA",    start: 0x08330000, sizeKiB: 256,  status: "plan", color: "#c084fc", desc: "协处理器或外设固件中转校验区" },
+    { id: "BLACKBOX",   start: 0x08370000, sizeKiB: 64,   status: "plan", color: "#fb923c", desc: "掉电故障黑匣子环形快照区" },
+    { id: "PARAM_EXT",  start: 0x08380000, sizeKiB: 256,  status: "plan", color: "#4ade80", desc: "未来参数扩容预留池（按写频分块）" },
+    { id: "PARAM_ACT",  start: 0x083C0000, sizeKiB: 256,  status: "warn", color: "#f59e0b", desc: "现行多块独立 A/B 参数区（示例：标定块占用高需关注）" }
+  ]
+};
+
+const fmtHex = (v) => "0x" + v.toString(16).toUpperCase().padStart(8, "0");
+const statusMeta = {
+  done: { label: "已实现", cls: "b-ok" },
+  warn: { label: "容量预警", cls: "b-warn" },
+  plan: { label: "规划中", cls: "b-plan" }
+};
+
+let activeId = null;
+
+function initHeader() {
+  document.getElementById("pageTitle").textContent = DICT_DATA.title;
+  document.getElementById("pageSub").textContent = DICT_DATA.subtitle;
+  const used = DICT_DATA.items.reduce((acc, it) => acc + it.sizeKiB, 0);
+  const doneCnt = DICT_DATA.items.filter((x) => x.status === "done").length;
+  const warnCnt = DICT_DATA.items.filter((x) => x.status === "warn").length;
+  const kpis = [
+    ["总规划容量", used + " / " + DICT_DATA.totalKiB + " KiB"],
+    ["分区条目数", String(DICT_DATA.items.length)],
+    ["已实现 / 预警", doneCnt + " / " + warnCnt],
+    ["对齐一致性", used === DICT_DATA.totalKiB ? "满覆盖零缝隙" : "存在未分配区"]
+  ];
+  document.getElementById("kpiGrid").innerHTML = kpis
+    .map(([k, v]) => `<div class="kpi"><div class="kpi-label">${k}</div><div class="kpi-val">${v}</div></div>`)
+    .join("");
+}
+
+function renderBar() {
+  const track = document.getElementById("barTrack");
+  track.innerHTML = "";
+  DICT_DATA.items.forEach((it) => {
+    const seg = document.createElement("div");
+    seg.className = "bar-seg";
+    seg.style.width = ((it.sizeKiB / DICT_DATA.totalKiB) * 100).toFixed(3) + "%";
+    seg.style.background = it.color;
+    seg.title = `${it.id}: ${fmtHex(it.start)} (${it.sizeKiB} KiB)`;
+    seg.textContent = it.sizeKiB >= 128 ? it.id : "";
+    seg.onclick = () => { activeId = it.id; renderTable(); };
+    track.appendChild(seg);
+  });
+}
+
+function renderTable() {
+  const raw = document.getElementById("searchBox").value.trim();
+  const q = raw.toLowerCase();
+  const st = document.getElementById("statusFilter").value;
+  const lookup = document.getElementById("lookupMsg");
+  lookup.style.display = "none";
+
+  let hexAddr = null;
+  if (/^0x[0-9a-f]+$/i.test(raw)) {
+    hexAddr = parseInt(raw, 16);
+    const hit = DICT_DATA.items.find((it) => hexAddr >= it.start && hexAddr < it.start + it.sizeKiB * 1024);
+    lookup.style.display = "block";
+    if (hit) {
+      const off = hexAddr - hit.start;
+      lookup.textContent = `地址反查命中：${fmtHex(hexAddr)} 属于 [${hit.id}]，块内偏移 +${fmtHex(off)}（第 ${Math.floor(off / 4096)} 个 4 KiB 扇区）`;
+      activeId = hit.id;
+    } else {
+      lookup.textContent = `地址反查未命中：${fmtHex(hexAddr)} 不在已登记分区范围内`;
+    }
+  }
+
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  DICT_DATA.items.forEach((it) => {
+    if (st !== "all" && it.status !== st) return;
+    if (q && hexAddr === null) {
+      const hay = `${it.id} ${fmtHex(it.start)} ${it.desc}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    const end = it.start + it.sizeKiB * 1024 - 1;
+    const meta = statusMeta[it.status] || statusMeta.plan;
+    const tr = document.createElement("tr");
+    if (activeId === it.id) tr.className = "hl";
+    tr.innerHTML = `
+      <td><code>${it.id}</code></td>
+      <td><code>${fmtHex(it.start)}</code></td>
+      <td><code>${fmtHex(end)}</code></td>
+      <td>${it.sizeKiB}</td>
+      <td><span class="badge ${meta.cls}">${meta.label}</span></td>
+      <td>${it.desc}</td>
+      <td><button type="button" data-copy="${it.id}@${fmtHex(it.start)}">复制</button></td>
+    `;
+    tr.querySelector("button").onclick = (ev) => {
+      const val = ev.target.getAttribute("data-copy");
+      if (navigator.clipboard) navigator.clipboard.writeText(val);
+      ev.target.textContent = "已复制";
+      setTimeout(() => { ev.target.textContent = "复制"; }, 900);
+    };
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("searchBox").addEventListener("input", renderTable);
+document.getElementById("statusFilter").addEventListener("change", renderTable);
+document.getElementById("btnClear").addEventListener("click", () => {
+  activeId = null;
+  document.getElementById("searchBox").value = "";
+  document.getElementById("statusFilter").value = "all";
+  renderTable();
+});
+
+initHeader();
+renderBar();
+renderTable();
+</script>
+</body>
+</html>
