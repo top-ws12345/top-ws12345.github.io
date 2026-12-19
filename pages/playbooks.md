@@ -15,6 +15,18 @@ permalink: /playbooks/
   <a class="kb-tag-chip" href="#new-project-skills">4. 新工程 Skill 分阶段安装</a>
   <a class="kb-tag-chip" href="#e2e-bringup">5. 上位机-MCU-电机打通表</a>
   <a class="kb-tag-chip" href="#redaction">6. 公开技术文档脱敏清单</a>
+  <a class="kb-tag-chip" href="#project-blueprint">7. 新工程可复用底座清单</a>
+</div>
+
+<div class="kb-series-strip">
+  <div class="kb-series-title">配套深度实战专题直达（含架构图、状态机与量化模型）</div>
+  <div class="kb-series-links">
+    <a class="kb-series-item" href="{{ '/posts/2026/12/dualcore-realtime-control-pitfalls/' | relative_url }}">1. 双核实时控制避险</a>
+    <a class="kb-series-item" href="{{ '/posts/2026/12/rtos-priority-inversion-and-starvation/' | relative_url }}">2. RTOS 优先级反转治理</a>
+    <a class="kb-series-item" href="{{ '/posts/2026/12/high-throughput-usb-frame-pool/' | relative_url }}">3. 高并发 USB 零拷贝帧池</a>
+    <a class="kb-series-item" href="{{ '/posts/2026/12/offline-html-engineering-dictionary/' | relative_url }}">4. 离线 HTML 工程字典</a>
+    <a class="kb-series-item" href="{{ '/posts/2026/12/ai-skill-engineering-lifecycle/' | relative_url }}">5. AI Skill 工程化与协同</a>
+  </div>
 </div>
 
 <h2 id="release-gate">1. 架构准入与发布门禁检查表</h2>

@@ -5,6 +5,14 @@ date: 2026-12-19 13:00:00 +0800
 categories: 工程治理与 AI 研发
 tags: [工程脚手架, 架构治理, 离线文档字典, 自动化脚本, AI Skill, 软硬件协同]
 summary: "从多核实时固件研发中提炼跨项目可复用的五维工程底盘，给出单一来源生成、离线交互式 HTML 字典与自动化门禁脚本的形式化约束与验证方法。"
+layer: L5
+playbook_anchor: project-blueprint
+related:
+  - dualcore-realtime-control-pitfalls
+  - rtos-priority-inversion-and-starvation
+  - high-throughput-usb-frame-pool
+  - offline-html-engineering-dictionary
+  - ai-skill-engineering-lifecycle
 ---
 
 中大型嵌入式固件项目往往在原型验证后迅速陷入同一种退化路径：业务代码直接包含芯片外设寄存器与实时操作系统头文件，文档与代码在两周内脱节，编译脚本与集成开发环境各自维护一套配置，多成员或 AI 代理并行修改时频繁互相踩踏。本文从通用工程原理出发，将一套经过多核实时控制系统验证的底盘抽象为五个可跨项目复用的模块——软件分层治理、软硬件协同边界、AI Agent Skill 装配、离线单文件交互式 HTML 文档字典以及工程自动化脚本体系。文中涉及的存储容量、控制周期、模块数量与路径命名均为说明原理用的通用示例。

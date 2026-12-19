@@ -48,3 +48,21 @@ python scripts/check_posts.py --post _posts/<新文章>.md --strict
 ```
 
 详细维护规程见 [docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md)。
+
+## 五层知识架构与深度实战专题
+
+全站按 `L1` 至 `L5` 分层组织，并提供离线字典式实时检索、文章自动章节目录（TOC）、系列快速切换栏与文末双向关联跳转网：
+
+- **L1 存储与可靠性**：非易失 Flash 与掉电安全 A/B 双槽
+- **L2 实时系统与架构**：链接脚本、非对称双核实时控制、RTOS 优先级反转与防饿死调度
+- **L3 通信与协议**：CAN-FD、8 位校验漏检防御、高并发多路 USB 零拷贝帧池
+- **L4 调试与测试方法**：主机侧原生单元测试、偶发故障统计取证
+- **L5 工程治理与 AI 研发**：机器化架构门禁、零依赖离线 HTML 工程字典、AI Skill 工程化与多 Agent 协同
+
+### 深度实战专题系列（5 篇）
+
+1. [非对称双核实时控制工程避险](_posts/2026-12-19-dualcore-realtime-control-pitfalls.md)
+2. [RTOS 隐性优先级反转、总线抢占断联与防饿死调度治理](_posts/2026-12-19-rtos-priority-inversion-and-starvation.md)
+3. [高并发多路 USB 图像流与零拷贝帧池架构](_posts/2026-12-19-high-throughput-usb-frame-pool.md)
+4. [零依赖离线 HTML 工程字典与可视化看板](_posts/2026-12-19-offline-html-engineering-dictionary.md)
+5. [嵌入式 AI Skill 工程化：高危护栏、防幻觉门禁与多 Agent 并行协同](_posts/2026-12-19-ai-skill-engineering-lifecycle.md)

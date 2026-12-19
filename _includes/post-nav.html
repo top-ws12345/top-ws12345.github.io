@@ -1,10 +1,50 @@
 <div class="kb-post-footer">
+  {% assign primary_cat = page.categories | first %}
+  {% assign topic_obj = site.data.topics | where: "id", primary_cat | first %}
+
+  {% if page.related and page.related.size > 0 %}
+  <div class="kb-related-box">
+    <div class="kb-related-title">关联专题双向跳转</div>
+    <div class="kb-related-grid">
+      {% for rel_slug in page.related %}
+        {% for cand in site.posts %}
+          {% if cand.url contains rel_slug %}
+            {% assign c_cat = cand.categories | first %}
+            {% assign c_topic = site.data.topics | where: "id", c_cat | first %}
+            <a class="kb-related-link" href="{{ cand.url | relative_url }}">
+              <span class="kb-related-sub">{{ c_topic.layer | default: "专题" }} · {{ c_cat }}</span>
+              {{ cand.short_title | default: cand.title }} &rarr;
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if topic_obj %}
+    {% assign peer_posts = site.posts | where_exp: "p", "p.categories contains topic_obj.id and p.url != page.url" %}
+    {% if peer_posts.size > 0 %}
+    <div class="kb-related-box">
+      <div class="kb-related-title">同架构层延伸阅读 · {{ topic_obj.layer_title }}</div>
+      <div class="kb-related-grid">
+        {% for peer in peer_posts limit:6 %}
+          <a class="kb-related-link" href="{{ peer.url | relative_url }}">
+            <span class="kb-related-sub">{{ peer.date | date: "%Y-%m-%d" }}</span>
+            {{ peer.short_title | default: peer.title }} &rarr;
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endif %}
+
   {% if page.categories.size > 0 or page.tags.size > 0 %}
   <div class="kb-post-tags">
     {% for cat in page.categories %}
-      {% assign topic_obj = site.data.topics | where: "id", cat | first %}
-      {% if topic_obj %}
-        <a class="kb-pill" href="{{ '/topics/#' | append: topic_obj.slug | relative_url }}">专题：{{ cat }}</a>
+      {% assign t_obj = site.data.topics | where: "id", cat | first %}
+      {% if t_obj %}
+        <a class="kb-pill" href="{{ '/topics/#' | append: t_obj.slug | relative_url }}">{{ t_obj.layer }} · {{ cat }}</a>
       {% else %}
         <span class="kb-pill">{{ cat }}</span>
       {% endif %}
@@ -28,5 +68,13 @@
         <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
       {% endif %}
     </div>
+  </div>
+
+  <div class="kb-quick-jumps">
+    <a class="kb-tag-chip" href="#">&uarr; 返回顶部</a>
+    <a class="kb-tag-chip" href="{{ '/' | relative_url }}">全站检索首页</a>
+    <a class="kb-tag-chip" href="{{ '/topics/' | relative_url }}">五层知识地图</a>
+    <a class="kb-tag-chip" href="{{ '/playbooks/' | relative_url }}">工程复用手册</a>
+    <a class="kb-tag-chip" href="{{ '/tags/' | relative_url }}">标签索引</a>
   </div>
 </div>
