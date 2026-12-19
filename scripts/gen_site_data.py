@@ -220,7 +220,7 @@ title: 关于本站与编写方法
 
 为了让技术知识库同时拥有**专业文档站的清晰框架**与**离线工程字典的视觉穿透力**，本站采用 **VitePress（Vue 3）+ 离线字典设计系统** 混合方法构建：
 
-1. **双形态布局**：首页与图谱页采用宽屏彩色分层泳道看板 + KPI 统计卡 + 交互式字典表；文章阅读页采用标准三栏文档布局（左侧 L1–L5 常驻目录树 + 中间浮起白卡正文 + 右侧滚动联动大纲）。
+1. **清晰分层布局**：首页采用极简 L5–L1 分层架构栈与三入口分流（图谱 / 字典 / 手册），避免信息重复堆砌；标签字典页提供多维交互检索；文章阅读页采用标准三栏文档布局（左侧 L1–L5 目录树 + 中间浮起正文卡 + 右侧大纲）。
 2. **语义色彩体系**：浅色模式以冷灰蓝画布托起纯白阴影卡片，深色模式以深蓝灰画布降低视觉疲劳；L1 至 L5 每层拥有独立“主色 + 浅底 + 边框”三元组。
 3. **单一真相源（SSOT）驱动**：所有文章 Front Matter 由脚本统一解析生成侧边栏、泳道图、系列切换条与双向关联推荐，新增文章后自动全站联动。
 4. **图表高清交互**：全站 Mermaid 架构图、状态机与时序图均支持点击打开全屏缩放灯箱。
@@ -228,19 +228,14 @@ title: 关于本站与编写方法
 """
     atomic_write(DOCS / "about.md", about_out)
 
-    # Index (Home Dashboard)
+    # Index (Clean Layered Home)
     index_out = """---
 layout: page
 title: 嵌入式工程知识库
 ---
 
-<div class="kb-page-wrap">
+<div class="kb-page-wrap kb-home-wrap">
   <LayeredAtlas />
-  <div class="kb-sec-head">
-    <h2 class="kb-sec-title">全站交互式离线字典检索</h2>
-    <span class="kb-sec-sub">支持模糊搜索、架构层/标签联合筛选、字典表与卡片墙一键切换</span>
-  </div>
-  <DictionaryBrowser />
 </div>
 """
     atomic_write(DOCS / "index.md", index_out)

@@ -29,8 +29,8 @@ const sidebarGroups = [
     text: '总览与复用工具',
     collapsed: false,
     items: [
-      { text: '首页彩色泳道看板', link: '/' },
-      { text: '五层知识地图', link: '/topics' },
+      { text: '首页分层架构总览', link: '/' },
+      { text: '知识地图', link: '/topics' },
       { text: '工程复用手册（7 套）', link: '/playbooks' },
       { text: '标签与字典检索', link: '/tags' },
       { text: '关于与编写方法', link: '/about' }
@@ -119,8 +119,8 @@ export default defineConfig({
   themeConfig: {
     siteTitle: '嵌入式工程知识库',
     nav: [
-      { text: '首页看板', link: '/' },
-      { text: '五层知识地图', link: '/topics' },
+      { text: '首页', link: '/' },
+      { text: '知识地图', link: '/topics' },
       {
         text: '深度实战专题',
         items: seriesItems
