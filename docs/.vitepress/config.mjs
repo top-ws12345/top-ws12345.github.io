@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { LAYERS, POSTS, SERIES_NAME } from './data/kbData.mjs'
 
+const SITE_URL = 'https://top-ws12345.github.io'
+
 const seriesItems = POSTS
   .filter((p) => p.series === SERIES_NAME)
   .sort((a, b) => (a.seriesOrder || 99) - (b.seriesOrder || 99))
@@ -43,9 +45,64 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   srcExclude: ['WRITING_GUIDE.md'],
+  sitemap: {
+    hostname: SITE_URL
+  },
   head: [
-    ['meta', { name: 'theme-color', content: '#1e3a8a' }]
+    ['meta', { name: 'theme-color', content: '#1e3a8a' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '嵌入式工程知识库 RSS', href: '/feed.xml' }]
   ],
+  transformHead({ pageData }) {
+    const heads = []
+    const relPath = pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
+    const canonical = relPath ? `${SITE_URL}/${relPath}` : `${SITE_URL}/`
+    const fm = pageData.frontmatter || {}
+    const title = fm.title || pageData.title || '嵌入式工程知识库'
+    const desc =
+      fm.summary ||
+      pageData.description ||
+      '面向有经验嵌入式工程师的 L1–L5 分层技术图谱、离线字典式检索与可复用工程手册。'
+    const isPost = pageData.relativePath.startsWith('posts/')
+
+    heads.push(['link', { rel: 'canonical', href: canonical }])
+    heads.push(['meta', { property: 'og:site_name', content: '嵌入式工程知识库' }])
+    heads.push(['meta', { property: 'og:locale', content: 'zh_CN' }])
+    heads.push(['meta', { property: 'og:type', content: isPost ? 'article' : 'website' }])
+    heads.push(['meta', { property: 'og:title', content: title }])
+    heads.push(['meta', { property: 'og:description', content: desc }])
+    heads.push(['meta', { property: 'og:url', content: canonical }])
+    heads.push(['meta', { name: 'twitter:card', content: 'summary' }])
+    heads.push(['meta', { name: 'twitter:title', content: title }])
+    heads.push(['meta', { name: 'twitter:description', content: desc }])
+
+    if (isPost) {
+      const layerCode = fm.layer || 'L2'
+      const layerMeta = LAYERS.find((l) => l.layer === layerCode)
+      const articleLd = {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: title,
+        description: desc,
+        datePublished: String(fm.date || '').slice(0, 10),
+        url: canonical,
+        inLanguage: 'zh-CN',
+        keywords: Array.isArray(fm.tags) ? fm.tags.join(', ') : '',
+        about: layerMeta ? `${layerMeta.layer} ${layerMeta.id}` : '嵌入式系统工程'
+      }
+      const breadcrumbLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: '五层知识地图', item: `${SITE_URL}/topics` },
+          { '@type': 'ListItem', position: 3, name: title, item: canonical }
+        ]
+      }
+      heads.push(['script', { type: 'application/ld+json' }, JSON.stringify(articleLd)])
+      heads.push(['script', { type: 'application/ld+json' }, JSON.stringify(breadcrumbLd)])
+    }
+    return heads
+  },
   markdown: {
     config(md) {
       const defaultFence = md.renderer.rules.fence
@@ -107,8 +164,8 @@ export default defineConfig({
     lightModeSwitchTitle: '切换至浅色模式',
     darkModeSwitchTitle: '切换至深色模式',
     footer: {
-      message: '基于 VitePress 与分层离线字典设计体系构建 · 仅讨论通用原理与公开标准',
-      copyright: 'Embedded Engineering Knowledge Atlas'
+      message: '基于 VitePress 与分层离线字典设计体系构建 · <a href="/feed.xml">RSS 订阅</a> · <a href="/sitemap.xml">站点地图</a>',
+      copyright: 'Embedded Engineering Knowledge Atlas · 仅讨论通用原理与公开标准'
     }
   }
 })

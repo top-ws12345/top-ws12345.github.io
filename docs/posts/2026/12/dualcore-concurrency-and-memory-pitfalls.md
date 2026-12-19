@@ -1,10 +1,17 @@
 ---
 title: "多核嵌入式系统的隐性失效模式：核间一致性、缓冲池饥饿、缓存与内存膨胀"
+short_title: "多核并发与内存隐性失效模式"
 date: "2026-12-19 10:30:00 +0800"
 categories: [实时系统与架构]
 layer: L2
 tags: [双核, 并发, 缓存一致性, 零拷贝, 缓冲池, 链接脚本, 失效分析]
 summary: "系统复盘非对称双核无锁同步、高并发零拷贝堆饥饿闭环、缓存与总线共享冲突以及裸机指令区非代码膨胀机理。"
+playbook_anchor: hw-safety
+related:
+  - dualcore-realtime-control-pitfalls
+  - linker-and-memory
+  - rtos-priority-inversion-and-starvation
+  - host-mcu-motor-end-to-end-bringup
 ---
 
 # 多核嵌入式系统的隐性失效模式：核间一致性、缓冲池饥饿、缓存与内存膨胀

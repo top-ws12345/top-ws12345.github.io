@@ -1,10 +1,17 @@
 ---
 title: "RTOS 任务划分与实时性：优先级、抖动与过载时的取舍"
+short_title: "RTOS 任务划分与实时性基础"
 date: "2026-11-24 09:00:00 +0800"
 categories: [实时系统与架构]
 layer: L2
 tags: [RTOS, FreeRTOS, 优先级, 实时性, 抖动]
 summary: "剖析抢占式 RTOS 的任务划分、优先级反转与过载降级取舍，以及中断与任务边界的定量抖动验证。"
+playbook_anchor: e2e-bringup
+related:
+  - rtos-priority-inversion-and-starvation
+  - dualcore-realtime-control-pitfalls
+  - intermittent-fault-forensics
+  - linker-and-memory
 ---
 
 # RTOS 任务划分与实时性：优先级、抖动与过载时的取舍
@@ -167,8 +174,13 @@ flowchart LR
 
 - 本文假设单核抢占式调度；多核（SMP / AMP）下的亲和性、核间通信和缓存一致性是另一个话题。
 - 没有展开形式化的可调度性分析（RMS、响应时间分析），实际工程里常用"测量加裕量"代替。
+## 不适用的情形
 
-## 延伸阅读
+- **非对称双核/多核调度与跨核共享外设抢占**：单核优先级分配模型无法直接解决跨核同步、双重隐性优先级反转与板间总线抢占断联，进阶治理请直接参阅[《RTOS 隐性优先级反转、总线抢占断联与防饿死调度治理》](/posts/2026/12/rtos-priority-inversion-and-starvation)与[《非对称双核实时控制工程避险》](/posts/2026/12/dualcore-realtime-control-pitfalls)。
+- **微秒级硬实时电流环或极简前后台单循环**：超短周期控制律应放于高优先级硬件定时器中断或独立实时核，极简小系统则无需承担 RTOS 栈与上下文切换开销。
 
-- 《Mastering the FreeRTOS Real Time Kernel》（官方免费电子书），重点看任务通知、中断管理和资源管理章节。
-- 你所用 RTOS 针对目标架构的移植说明，重点看中断优先级与临界区的实现。
+## 参考资料
+
+- *Mastering the FreeRTOS Real Time Kernel*（任务通知、中断管理与优先级继承章节）
+- Liu, C. L., & Layland, J. W. *Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment*, JACM
+- 站内关联阅读：[《RTOS 隐性优先级反转、总线抢占断联与防饿死调度治理》](/posts/2026/12/rtos-priority-inversion-and-starvation)、[《非对称双核实时控制工程避险》](/posts/2026/12/dualcore-realtime-control-pitfalls)、[《偶发故障的取证方法》](/posts/2026/12/intermittent-fault-forensics)

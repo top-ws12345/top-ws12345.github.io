@@ -1,10 +1,17 @@
 ---
 title: "链接脚本与内存布局：从启动搬运到缓存一致性"
+short_title: "链接脚本、内存与缓存一致性"
 date: "2026-11-25 09:00:00 +0800"
 categories: [实时系统与架构]
 layer: L2
 tags: [链接脚本, 缓存, DMA, 外部RAM, 启动]
 summary: "把芯片存储器作为整体系统拆解：段分配与启动搬运、DMA 与缓存一致性冲突、外部 RAM 放置原则与核验方法。"
+playbook_anchor: release-gate
+related:
+  - dualcore-concurrency-and-memory-pitfalls
+  - dualcore-realtime-control-pitfalls
+  - high-throughput-usb-frame-pool
+  - ab-flash-param
 ---
 
 # 链接脚本与内存布局：从启动搬运到缓存一致性
@@ -193,8 +200,13 @@ flowchart TD
 - 本文不讨论带 MMU 的系统（页表、虚拟地址），那是另一套问题。
 - 不同架构的缓存维护指令和 MPU 配置差别很大，细节以芯片手册为准。
 - 数值（延迟、吞吐）都是量级参考，要在自己的板子上测。
+## 不适用的情形
 
-## 延伸阅读
+- **运行完整 Linux 与 MMU 虚拟内存分页的应用处理器**：页表映射、用户态/内核态地址空间与 `dma_alloc_coherent` 机制属于操作系统内存管理范畴，与本文无 MMU MCU 的静态链接段与 MPU/PMP 配置不同。
+- **无 Data Cache 且无外部扩展 RAM 的超轻量单片机**：单块平铺片内 SRAM 下无需复杂缓存维护，仅需关注栈溢出与静态内存余量即可。
 
-- 链接器官方手册（GNU ld）中 `MEMORY`、`SECTIONS`、`AT>`、`NOLOAD`、`ASSERT` 的章节。
-- 处理器厂商的"缓存与 DMA 一致性"应用笔记。
+## 参考资料
+
+- GNU Binutils `ld` 官方手册：`MEMORY`、`SECTIONS`、`AT>`、`NOLOAD` 与 `ASSERT` 语法
+- ARM / RISC-V 处理器架构手册：Data Cache 清理/失效与 DMA 一致性应用笔记
+- 站内关联阅读：[《多核嵌入式系统的隐性失效模式》](/posts/2026/12/dualcore-concurrency-and-memory-pitfalls)、[《非对称双核实时控制工程避险》](/posts/2026/12/dualcore-realtime-control-pitfalls)、[《高并发多路 USB 图像流与零拷贝帧池架构》](/posts/2026/12/high-throughput-usb-frame-pool)

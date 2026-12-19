@@ -1,10 +1,17 @@
 ---
 title: "CAN-FD 实战拆解：位时序、总线效率与故障边界"
+short_title: "CAN-FD 位时序与故障边界"
 date: "2026-11-22 09:00:00 +0800"
 categories: [通信与协议]
 layer: L3
 tags: [CAN-FD, 位时序, 总线负载, 故障处理]
 summary: "从帧结构、位时序与延迟补偿、有效载荷吞吐估算到错误界定与总线关闭恢复，系统拆解 CAN-FD 工程边界。"
+playbook_anchor: e2e-bringup
+related:
+  - crc8-escapes-and-false-alarms
+  - host-mcu-motor-end-to-end-bringup
+  - intermittent-fault-forensics
+  - usb-uvc-basics
 ---
 
 # CAN-FD 实战拆解：位时序、总线效率与故障边界
@@ -181,9 +188,14 @@ flowchart LR
 - 想要更高吞吐，别只盯着数据速率：先看帧里有多少是"开销"，再决定要不要提高标称速率或加大帧长。
 - 本文没有讨论 CAN XL、时间触发（TTCAN）、上层协议（如 CANopen FD、J1939）和安全机制（SecOC）。
 - 示例数值是估算，**不能替代实测**。
+## 不适用的情形
 
-## 延伸阅读
+- **需要几十至上百 Mbps 连续视频/点云流传输**：即使 CAN-FD 数据段跑到 5 Mbps 至 8 Mbps，受仲裁帧头与总线共享开销限制，有效吞吐仍远低于高速 USB 或百兆以太网（高并发流控参见[《高并发多路 USB 图像流与零拷贝帧池架构》](/posts/2026/12/high-throughput-usb-frame-pool)）。
+- **长距离非规范拓扑且无法控制反射分支的现场布线**：高速数据段对支线长度与终端匹配极为敏感，布线失控时盲目拉高数据速率反而导致错误帧暴增。
+- **强确定性时间触发或端到端加密认证需求**：本文不覆盖 TTCAN、CAN XL 与 SecOC，对应场景需引入专门协议栈与硬件加密外设。
 
-- ISO 11898-1:2015（数据链路层）与 ISO 11898-2（高速物理层）。
-- Bosch 的 CAN FD 规范（对比 ISO 与非 ISO 差异）。
-- 收发器厂商的应用笔记：位时序与 TDC 设置、环路延迟测量。
+## 参考资料
+
+- ISO 11898-1:2015（CAN 数据链路层与物理信令）与 ISO 11898-2（高速物理介质接入单元）
+- Bosch CAN FD Specification（ISO 与非 ISO 帧格式差异）
+- 站内关联阅读：[《8 位校验的漏检与状态字误判》](/posts/2026/12/crc8-escapes-and-false-alarms)、[《上位机—MCU—电机全链路打通指南》](/posts/2026/12/host-mcu-motor-end-to-end-bringup)、[《偶发故障的取证方法》](/posts/2026/12/intermittent-fault-forensics)

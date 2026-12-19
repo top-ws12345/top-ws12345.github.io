@@ -1,10 +1,17 @@
 ---
 title: "固件工程的机器化约束：架构门禁、生成物单一来源、证据分级与上板安全"
+short_title: "固件工程机器化约束与门禁"
 date: "2026-12-19 09:00:00 +0800"
 categories: [工程治理与 AI 研发]
 layer: L5
 tags: [架构, 分层, 静态检查, 代码生成, 测试报告, 上板安全, 移植验证]
 summary: "总结多人与多代理协作下的固件工程护栏：机器化架构门禁、单一来源生成物、证据分级纪律、上板安全与移植等价验证。"
+playbook_anchor: release-gate
+related:
+  - reusable-embedded-project-blueprint
+  - offline-html-engineering-dictionary
+  - ai-skill-engineering-lifecycle
+  - host-side-testing
 ---
 
 # 固件工程的机器化约束：架构门禁、生成物单一来源、证据分级与上板安全

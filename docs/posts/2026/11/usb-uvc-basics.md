@@ -1,10 +1,17 @@
 ---
 title: "USB 主机取 UVC 视频：描述符、等时调度与整帧重组"
+short_title: "USB 主机取 UVC 视频基础"
 date: "2026-11-26 09:00:00 +0800"
 categories: [通信与协议]
 layer: L3
 tags: [USB, UVC, 等时传输, EHCI, MJPEG]
 summary: "按描述符、协商、等时调度、包头拼帧与网络转发五层拆解嵌入式 USB 主机采集 UVC 视频的瓶颈与定位路径。"
+playbook_anchor: release-gate
+related:
+  - high-throughput-usb-frame-pool
+  - linker-and-memory
+  - rtos-priority-inversion-and-starvation
+  - host-side-testing
 ---
 
 # USB 主机取 UVC 视频：描述符、等时调度与整帧重组
@@ -201,9 +208,13 @@ flowchart LR
 - 多设备数量增加时，要同时验证 USB 带宽、内存和网络出口；
 - 本文只涉及 MJPEG 路径。未压缩格式的带宽大得多，常常需要更大的备用设置甚至高带宽端点；
 - 示例的分片格式是讲解用的，实际应结合接收端的实现需求设计。
+## 不适用的情形
 
-## 延伸阅读
+- **4 路及以上高并发摄像头与片外 RAM 零拷贝流水线**：多路交错包下的跨帧拼接防护、帧池槽位定量模型与 UDP 断流重订阅闭环已超出单路基础篇范围，请进阶参阅[《高并发多路 USB 图像流与零拷贝帧池架构》](/posts/2026/12/high-throughput-usb-frame-pool)。
+- **未压缩高分辨率原始视频流（YUY2 / RGB888）**：其瞬时带宽远超 USB 2.0 有效负载上限，应改用 MIPI CSI-2 或 USB 3.x 硬件平台。
 
-- USB-IF 的《USB Video Class》规范与载荷格式文档（UVC 1.5 及相关 payload 规范）。
-- 《Enhanced Host Controller Interface Specification for USB》（EHCI 规范），重点看等时传输描述符与周期帧列表章节。
-- 你所用 USB 协议栈的主机类驱动文档。
+## 参考资料
+
+- USB Implementers Forum — *USB Device Class Definition for Video Devices (UVC 1.5)*
+- Intel *Enhanced Host Controller Interface Specification for USB (EHCI)*
+- 站内关联阅读：[《高并发多路 USB 图像流与零拷贝帧池架构》](/posts/2026/12/high-throughput-usb-frame-pool)、[《链接脚本与内存布局》](/posts/2026/11/linker-and-memory)、[《把嵌入式 C 搬到电脑上测》](/posts/2026/11/host-side-testing)

@@ -1,10 +1,17 @@
 ---
 title: "8 位校验的漏检与状态字误判：假故障的成因、量化与三层防御"
+short_title: "8 位校验漏检与三层防御"
 date: "2026-12-07 09:00:00 +0800"
 categories: [通信与协议]
 layer: L3
 tags: [CRC, 串口, 去抖, 接口设计, 可靠性, 故障注入]
 summary: "量化 8 位校验在高速串口下的漏检频率，剖析合并状态字导致偶发假故障的传播路径，给出去抖约束与三层防御。"
+playbook_anchor: hw-safety
+related:
+  - canfd-basics
+  - intermittent-fault-forensics
+  - host-mcu-motor-end-to-end-bringup
+  - dualcore-realtime-control-pitfalls
 ---
 
 # 8 位校验的漏检与状态字误判：假故障的成因、量化与三层防御

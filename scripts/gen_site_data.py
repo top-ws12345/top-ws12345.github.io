@@ -340,8 +340,55 @@ def generate_data_and_topics():
         topic_sections.append("")
 
     atomic_write(DOCS / "topics.md", "\n".join(topic_sections))
-    print(f"Migrated & indexed {len(posts)} posts into docs/posts/ and kbData.mjs.")
+    generate_rss_feed(posts)
+    print(f"Indexed {len(posts)} posts into kbData.mjs, topics.md, and public/feed.xml.")
 
+
+
+def generate_rss_feed(posts):
+    import html as _html
+    from email.utils import format_datetime
+    import datetime as _dt
+
+    site_url = "https://top-ws12345.github.io"
+    now_rfc = format_datetime(_dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))))
+    items_xml = []
+    for p in posts:
+        link = f"{site_url}{p['url']}"
+        try:
+            d = _dt.date.fromisoformat(p["date"])
+            pub = format_datetime(_dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=_dt.timezone(_dt.timedelta(hours=8))))
+        except Exception:
+            pub = now_rfc
+        title = _html.escape(p["title"])
+        desc = _html.escape(p["summary"] or p["title"])
+        cat = _html.escape(f"{p['layer']} {p['category']}")
+        items_xml.append(
+            "    <item>\n"
+            f"      <title>{title}</title>\n"
+            f"      <link>{link}</link>\n"
+            f"      <guid isPermaLink=\"true\">{link}</guid>\n"
+            f"      <pubDate>{pub}</pubDate>\n"
+            f"      <category>{cat}</category>\n"
+            f"      <description>{desc}</description>\n"
+            "    </item>"
+        )
+
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>嵌入式工程知识库</title>\n"
+        f"    <link>{site_url}/</link>\n"
+        "    <description>面向有经验嵌入式工程师的 L1-L5 分层技术图谱、离线字典式检索与可复用工程手册。</description>\n"
+        "    <language>zh-CN</language>\n"
+        f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
+        f'    <atom:link href="{site_url}/feed.xml" rel="self" type="application/rss+xml" />\n'
+        + "\n".join(items_xml) + "\n"
+        "  </channel>\n"
+        "</rss>\n"
+    )
+    atomic_write(DOCS / "public" / "feed.xml", rss_xml)
 
 if __name__ == "__main__":
     migrate_posts()

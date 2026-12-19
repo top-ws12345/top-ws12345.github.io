@@ -1,10 +1,17 @@
 ---
 title: "偶发故障的取证方法：采样捕获概率、观测扰动与零事件结论的统计含义"
+short_title: "偶发故障统计取证与观测扰动"
 date: "2026-12-07 14:00:00 +0800"
 categories: [调试与测试方法]
 layer: L4
 tags: [调试, 偶发问题, 采样, 对照实验, 可观测性, 统计]
 summary: "建立轮询采样捕获概率模型，分析观测扰动与事后计数器设计，并用泊松置信上界说明零事件观测的统计含义。"
+playbook_anchor: hw-safety
+related:
+  - host-side-testing
+  - rtos-priority-inversion-and-starvation
+  - crc8-escapes-and-false-alarms
+  - dualcore-concurrency-and-memory-pitfalls
 ---
 
 # 偶发故障的取证方法：采样捕获概率、观测扰动与零事件结论的统计含义

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>嵌入式工程知识库</title>
+    <link>https://top-ws12345.github.io/</link>
+    <description>面向有经验嵌入式工程师的 L1-L5 分层技术图谱、离线字典式检索与可复用工程手册。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 19 Dec 2026 14:27:59 +0800</lastBuildDate>
+    <atom:link href="https://top-ws12345.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>嵌入式 AI Skill 工程化：高危护栏、防幻觉门禁与多 Agent 并行协同</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/ai-skill-engineering-lifecycle</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/ai-skill-engineering-lifecycle</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>从真实嵌入式全栈研发经验提炼 AI Skill 工程化落地方法：拆解真机调试、云端文档同步与冒烟验收三类高危 Skill 护栏、基于 Worktree 的多 Agent 并行收口架构，以及受限加密宿主环境下的工具链避险实践。</description>
+    </item>
+    <item>
+      <title>零依赖离线 HTML 工程字典与可视化看板：从单一真相源到防漂移门禁</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/offline-html-engineering-dictionary</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/offline-html-engineering-dictionary</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>拆解如何用单文件零外部依赖的离线交互式 HTML 工程字典替代容易过时的静态 Word/Markdown 文档，覆盖五类高频工程视图、SSOT 生成流水线、防漂移门禁与三层单向同步闭环。</description>
+    </item>
+    <item>
+      <title>高并发多路 USB 图像流与零拷贝帧池架构：内存迁移、跨帧防护与背压自愈</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/high-throughput-usb-frame-pool</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/high-throughput-usb-frame-pool</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L3 通信与协议</category>
+      <description>面向 4 路及以上并发 UVC 图像采集与网络转发场景，给出帧池容量定量模型、片外高速 RAM 迁移策略、零拷贝引用计数流水线、跨帧污染防护及 UDP 断流重订阅闭环。</description>
+    </item>
+    <item>
+      <title>RTOS 隐性优先级反转、总线抢占断联与防饿死调度治理</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/rtos-priority-inversion-and-starvation</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/rtos-priority-inversion-and-starvation</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>超越教材中的经典互斥锁反转案例，深入拆解 RTOS 工程中的双重隐性优先级反转、高优任务抢占同步总线导致的偶发断联、五档防饿死调度分层及阻塞转 DMA 事件化改造。</description>
+    </item>
+    <item>
+      <title>非对称双核实时控制工程避险：输出权互斥、零位热同步、急停撤流与内存红线</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/dualcore-realtime-control-pitfalls</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/dualcore-realtime-control-pitfalls</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>面向非对称双核执行器系统，拆解输出控制权互斥交接、运行时标定参数跨核热同步、双核急停撤流与陈旧数据熔断、无锁快照原子性以及实时核紧耦合内存红线预算。</description>
+    </item>
+    <item>
+      <title>新建嵌入式固件工程的可复用模块体系：分层治理、软硬件边界、AI Skill、离线 HTML 字典与自动化脚本</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/reusable-embedded-project-blueprint</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/reusable-embedded-project-blueprint</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>从多核实时固件研发中提炼跨项目可复用的五维工程底盘，给出单一来源生成、离线交互式 HTML 字典与自动化门禁脚本的形式化约束与验证方法。</description>
+    </item>
+    <item>
+      <title>新建嵌入式工程的 AI Skill 推荐配置：分阶段引入、选型矩阵与装配实践</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/new-embedded-project-skill-bootstrap</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/new-embedded-project-skill-bootstrap</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>给出从零搭建嵌入式固件工程时的 AI Skill 推荐清单与分阶段引入路线，定量权衡上下文开销与返工成本，并提供选型矩阵、失效模式与装机验收方法。</description>
+    </item>
+    <item>
+      <title>上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/host-mcu-motor-end-to-end-bringup</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/host-mcu-motor-end-to-end-bringup</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>拆解多轴运动控制系统中上位机、主控 MCU 与电机执行器的端到端打通方法：建立链路时延预算、六阶段逐段 Bring-up 判据、控制租约与防突跳边界，以及联调失效隔离矩阵。</description>
+    </item>
+    <item>
+      <title>固件工程的机器化约束：架构门禁、生成物单一来源、证据分级与上板安全</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/firmware-engineering-guardrails</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/firmware-engineering-guardrails</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>总结多人与多代理协作下的固件工程护栏：机器化架构门禁、单一来源生成物、证据分级纪律、上板安全与移植等价验证。</description>
+    </item>
+    <item>
+      <title>嵌入式开发中的 AI Agent 技能体系设计：能力分层、安全护栏与防幻觉机制</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/embedded-ai-agent-skills-taxonomy</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/embedded-ai-agent-skills-taxonomy</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L5 工程治理与 AI 研发</category>
+      <description>基于命令链失误模型抽象嵌入式 AI 开发的六大核心 Skill 域，对比规则载体取舍并定义五条安全与防幻觉不变量。</description>
+    </item>
+    <item>
+      <title>多核嵌入式系统的隐性失效模式：核间一致性、缓冲池饥饿、缓存与内存膨胀</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/dualcore-concurrency-and-memory-pitfalls</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/dualcore-concurrency-and-memory-pitfalls</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>系统复盘非对称双核无锁同步、高并发零拷贝堆饥饿闭环、缓存与总线共享冲突以及裸机指令区非代码膨胀机理。</description>
+    </item>
+    <item>
+      <title>偶发故障的取证方法：采样捕获概率、观测扰动与零事件结论的统计含义</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/intermittent-fault-forensics</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/intermittent-fault-forensics</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L4 调试与测试方法</category>
+      <description>建立轮询采样捕获概率模型，分析观测扰动与事后计数器设计，并用泊松置信上界说明零事件观测的统计含义。</description>
+    </item>
+    <item>
+      <title>8 位校验的漏检与状态字误判：假故障的成因、量化与三层防御</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/crc8-escapes-and-false-alarms</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/crc8-escapes-and-false-alarms</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L3 通信与协议</category>
+      <description>量化 8 位校验在高速串口下的漏检频率，剖析合并状态字导致偶发假故障的传播路径，给出去抖约束与三层防御。</description>
+    </item>
+    <item>
+      <title>把嵌入式 C 搬到电脑上测：接缝、故障注入与主机/目标差异</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/host-side-testing</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/host-side-testing</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L4 调试与测试方法</category>
+      <description>阐述如何通过硬件接缝将平台无关 C 代码搬至主机侧编译测试，结合故障注入、变异测试并界定主机与上板边界。</description>
+    </item>
+    <item>
+      <title>USB 主机取 UVC 视频：描述符、等时调度与整帧重组</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/usb-uvc-basics</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/usb-uvc-basics</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L3 通信与协议</category>
+      <description>按描述符、协商、等时调度、包头拼帧与网络转发五层拆解嵌入式 USB 主机采集 UVC 视频的瓶颈与定位路径。</description>
+    </item>
+    <item>
+      <title>链接脚本与内存布局：从启动搬运到缓存一致性</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/linker-and-memory</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/linker-and-memory</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>把芯片存储器作为整体系统拆解：段分配与启动搬运、DMA 与缓存一致性冲突、外部 RAM 放置原则与核验方法。</description>
+    </item>
+    <item>
+      <title>RTOS 任务划分与实时性：优先级、抖动与过载时的取舍</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/rtos-priority</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/rtos-priority</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L2 实时系统与架构</category>
+      <description>剖析抢占式 RTOS 的任务划分、优先级反转与过载降级取舍，以及中断与任务边界的定量抖动验证。</description>
+    </item>
+    <item>
+      <title>掉电安全的参数存储：一步步推出 A/B 双槽</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/ab-flash-param</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/ab-flash-param</guid>
+      <pubDate>Mon, 23 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L1 存储与可靠性</category>
+      <description>从擦写原子性缺口出发推导 A/B 双槽参数存储机制，涵盖提交时序、校验策略、磨损估算与掉电故障注入验证。</description>
+    </item>
+    <item>
+      <title>CAN-FD 实战拆解：位时序、总线效率与故障边界</title>
+      <link>https://top-ws12345.github.io/posts/2026/11/canfd-basics</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/11/canfd-basics</guid>
+      <pubDate>Sun, 22 Nov 2026 12:00:00 +0800</pubDate>
+      <category>L3 通信与协议</category>
+      <description>从帧结构、位时序与延迟补偿、有效载荷吞吐估算到错误界定与总线关闭恢复，系统拆解 CAN-FD 工程边界。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,10 +1,17 @@
 ---
 title: "上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离"
+short_title: "上位机—MCU—电机全链路打通"
 date: "2026-12-19 16:30:00 +0800"
 categories: [实时系统与架构]
 layer: L2
 tags: [运动控制, 上位机联调, 电机驱动, 通信协议, 状态机, Bring-up, 安全联锁]
 summary: "拆解多轴运动控制系统中上位机、主控 MCU 与电机执行器的端到端打通方法：建立链路时延预算、六阶段逐段 Bring-up 判据、控制租约与防突跳边界，以及联调失效隔离矩阵。"
+playbook_anchor: e2e-bringup
+related:
+  - dualcore-realtime-control-pitfalls
+  - rtos-priority-inversion-and-starvation
+  - canfd-basics
+  - firmware-engineering-guardrails
 ---
 
 # 上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离

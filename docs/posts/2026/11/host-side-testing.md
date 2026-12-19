@@ -1,10 +1,17 @@
 ---
 title: "把嵌入式 C 搬到电脑上测：接缝、故障注入与主机/目标差异"
+short_title: "主机侧 C 单元测试与接缝"
 date: "2026-11-27 09:00:00 +0800"
 categories: [调试与测试方法]
 layer: L4
 tags: [单元测试, 主机测试, 故障注入, 变异测试, 分层]
 summary: "阐述如何通过硬件接缝将平台无关 C 代码搬至主机侧编译测试，结合故障注入、变异测试并界定主机与上板边界。"
+playbook_anchor: release-gate
+related:
+  - intermittent-fault-forensics
+  - ab-flash-param
+  - firmware-engineering-guardrails
+  - high-throughput-usb-frame-pool
 ---
 
 # 把嵌入式 C 搬到电脑上测：接缝、故障注入与主机/目标差异
@@ -168,9 +175,14 @@ flowchart LR
 - 主机测试**抓不到**时序、DMA、缓存、中断抢占、真实外设行为；这些靠目标测试补；
 - 故障注入覆盖的是你**想到的**故障模型，现实可能更怪（比如断电后位处于中间电平），所以模型要保守；
 - 变异测试有成本，建议对关键模块（存储、协议、安全相关）做，而不是全量。
+## 不适用的情形
 
-## 延伸阅读
+- **强依赖真实硬件时序、DMA 竞态、Cache 一致性与外设电气特性的缺陷**：主机侧测试无法替代示波器、逻辑分析仪与目标板实测，二者必须按[《固件工程的机器化约束》](/posts/2026/12/firmware-engineering-guardrails)中的证据分级口径严格区分。
+- **直接操作寄存器且无任何硬件抽象边界的极简启动引导汇编**：此类底层代码应保持体积极小并交由冷启动上板验收，强行在 PC 端造复杂寄存器模拟器得不偿失。
 
-- 《Test Driven Development for Embedded C》（James Grenning），分层与替身的系统讲解。
-- 《Working Effectively with Legacy Code》中关于"接缝（seam）"的章节。
-- GCC 的 Sanitizer 文档（ASan、UBSan）与 `gcov` 使用说明。
+## 参考资料
+
+- Grenning, J. W. *Test Driven Development for Embedded C*, Pragmatic Bookshelf
+- Feathers, M. *Working Effectively with Legacy Code*（接缝 Seam 解耦方法论）
+- GCC Sanitizer 文档（ASan / UBSan）与 `gcov` 覆盖率工具说明
+- 站内关联阅读：[《固件工程的机器化约束》](/posts/2026/12/firmware-engineering-guardrails)、[《偶发故障的取证方法》](/posts/2026/12/intermittent-fault-forensics)、[《掉电安全的参数存储》](/posts/2026/11/ab-flash-param)

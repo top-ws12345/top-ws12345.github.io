@@ -1,10 +1,17 @@
 ---
 title: "新建嵌入式工程的 AI Skill 推荐配置：分阶段引入、选型矩阵与装配实践"
+short_title: "新工程 AI Skill 分阶段配置"
 date: "2026-12-19 15:30:00 +0800"
 categories: [工程治理与 AI 研发]
 layer: L5
 tags: [AI辅助开发, Skill, 新工程启动, 工具链, 工程治理, 选型矩阵]
 summary: "给出从零搭建嵌入式固件工程时的 AI Skill 推荐清单与分阶段引入路线，定量权衡上下文开销与返工成本，并提供选型矩阵、失效模式与装机验收方法。"
+playbook_anchor: new-project-skills
+related:
+  - embedded-ai-agent-skills-taxonomy
+  - ai-skill-engineering-lifecycle
+  - reusable-embedded-project-blueprint
+  - offline-html-engineering-dictionary
 ---
 
 # 新建嵌入式工程的 AI Skill 推荐配置：分阶段引入、选型矩阵与装配实践

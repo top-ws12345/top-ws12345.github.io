@@ -1,10 +1,17 @@
 ---
 title: "嵌入式开发中的 AI Agent 技能体系设计：能力分层、安全护栏与防幻觉机制"
+short_title: "嵌入式 AI Skill 技能体系设计"
 date: "2026-12-19 14:00:00 +0800"
 categories: [工程治理与 AI 研发]
 layer: L5
 tags: [AI辅助开发, Skill, 嵌入式工具链, 调试自动化, 安全边界, 工程治理]
 summary: "基于命令链失误模型抽象嵌入式 AI 开发的六大核心 Skill 域，对比规则载体取舍并定义五条安全与防幻觉不变量。"
+playbook_anchor: ai-skill-spec
+related:
+  - new-embedded-project-skill-bootstrap
+  - ai-skill-engineering-lifecycle
+  - firmware-engineering-guardrails
+  - reusable-embedded-project-blueprint
 ---
 
 # 嵌入式开发中的 AI Agent 技能体系设计：能力分层、安全护栏与防幻觉机制

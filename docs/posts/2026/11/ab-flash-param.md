@@ -1,10 +1,17 @@
 ---
 title: "掉电安全的参数存储：一步步推出 A/B 双槽"
+short_title: "掉电安全参数存储与 A/B 双槽"
 date: "2026-11-23 09:00:00 +0800"
 categories: [存储与可靠性]
 layer: L1
 tags: [Flash, 掉电保护, 参数存储, 故障注入]
 summary: "从擦写原子性缺口出发推导 A/B 双槽参数存储机制，涵盖提交时序、校验策略、磨损估算与掉电故障注入验证。"
+playbook_anchor: release-gate
+related:
+  - linker-and-memory
+  - host-side-testing
+  - dualcore-realtime-control-pitfalls
+  - firmware-engineering-guardrails
 ---
 
 # 掉电安全的参数存储：一步步推出 A/B 双槽
@@ -234,8 +241,14 @@ for (uint32_t k = 0; k < total_ops; k++) {
 - **Flash 自带 ECC 的芯片**：编程粒度可能是整个 ECC 字，断电时的中间态更复杂，要读数据手册确认。
 - **提交之后的"确认"**：有些系统会在提交后再读一遍头确认，这是一道额外的保险，代价很小。
 - **安全性**：本文没有讨论篡改和回滚攻击；设备带安全需求时，序号和校验要升级成带密钥的认证。
+## 不适用的情形
 
-## 延伸阅读
+- **高频秒级写入的运行日志或传感器流**：NOR Flash 擦写次数有限且擦除耗时数十毫秒，高频日志应使用循环 RAM 缓冲、外置 FRAM/EEPROM 或支持磨损均衡的日志文件系统，而非 A/B 全量参数槽。
+- **单条标定/参数块远超单扇区且局部修改频繁**：此时整块搬运写放大过高，应拆分为独立分区的分段 A/B 槽或轻量键值存储。
+- **存在恶意篡改与防回滚攻击威胁的联网设备**：仅靠 CRC32 与单调序号只能防御随机掉电损坏，安全场景须升级为带硬件密钥的签名验签与单调安全计数器。
 
-- Memfault Interrupt 上的《Device Firmware Update Cookbook》，讲固件更新的槽位、提交和启动判定，思路与本文高度同源，可以对照看。
-- 芯片厂商的 Flash 应用笔记，重点看"擦写被打断后的行为"和"擦写时能否取指"两节。
+## 参考资料
+
+- Memfault Interrupt — *Device Firmware Update Cookbook*（双槽提交与掉电恢复判定同源思路）
+- 主流 NOR Flash 数据手册：重点核对擦写中断行为、ECC 最小编程粒度与擦写期间读操作限制
+- 站内关联阅读：[《链接脚本与内存布局》](/posts/2026/11/linker-and-memory)、[《把嵌入式 C 搬到电脑上测》](/posts/2026/11/host-side-testing)、[《非对称双核实时控制工程避险》](/posts/2026/12/dualcore-realtime-control-pitfalls)

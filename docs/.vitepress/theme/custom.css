@@ -663,3 +663,17 @@ html.dark {
   background: var(--kb-surface-alt) !important;
   font-weight: 700;
 }
+
+/* Accessibility: crisp keyboard focus rings & smooth anchor scroll */
+html { scroll-behavior: smooth; }
+.kb-btn:focus-visible,
+.kb-chip:focus-visible,
+.kb-node-card:focus-visible,
+.kb-series-card:focus-visible,
+.kb-related-card:focus-visible,
+.kb-series-pill:focus-visible,
+.kb-lightbox-btn:focus-visible,
+.kb-dict-table a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}

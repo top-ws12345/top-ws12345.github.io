@@ -142,7 +142,7 @@ export const POSTS = [
   },
   {
     "title": "新建嵌入式固件工程的可复用模块体系：分层治理、软硬件边界、AI Skill、离线 HTML 字典与自动化脚本",
-    "shortTitle": "",
+    "shortTitle": "新工程可复用模块体系蓝图",
     "url": "/posts/2026/12/reusable-embedded-project-blueprint",
     "slug": "reusable-embedded-project-blueprint",
     "date": "2026-12-19",
@@ -163,7 +163,7 @@ export const POSTS = [
   },
   {
     "title": "新建嵌入式工程的 AI Skill 推荐配置：分阶段引入、选型矩阵与装配实践",
-    "shortTitle": "",
+    "shortTitle": "新工程 AI Skill 分阶段配置",
     "url": "/posts/2026/12/new-embedded-project-skill-bootstrap",
     "slug": "new-embedded-project-skill-bootstrap",
     "date": "2026-12-19",
@@ -184,7 +184,7 @@ export const POSTS = [
   },
   {
     "title": "上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离",
-    "shortTitle": "",
+    "shortTitle": "上位机—MCU—电机全链路打通",
     "url": "/posts/2026/12/host-mcu-motor-end-to-end-bringup",
     "slug": "host-mcu-motor-end-to-end-bringup",
     "date": "2026-12-19",
@@ -206,7 +206,7 @@ export const POSTS = [
   },
   {
     "title": "固件工程的机器化约束：架构门禁、生成物单一来源、证据分级与上板安全",
-    "shortTitle": "",
+    "shortTitle": "固件工程机器化约束与门禁",
     "url": "/posts/2026/12/firmware-engineering-guardrails",
     "slug": "firmware-engineering-guardrails",
     "date": "2026-12-19",
@@ -228,7 +228,7 @@ export const POSTS = [
   },
   {
     "title": "嵌入式开发中的 AI Agent 技能体系设计：能力分层、安全护栏与防幻觉机制",
-    "shortTitle": "",
+    "shortTitle": "嵌入式 AI Skill 技能体系设计",
     "url": "/posts/2026/12/embedded-ai-agent-skills-taxonomy",
     "slug": "embedded-ai-agent-skills-taxonomy",
     "date": "2026-12-19",
@@ -249,7 +249,7 @@ export const POSTS = [
   },
   {
     "title": "多核嵌入式系统的隐性失效模式：核间一致性、缓冲池饥饿、缓存与内存膨胀",
-    "shortTitle": "",
+    "shortTitle": "多核并发与内存隐性失效模式",
     "url": "/posts/2026/12/dualcore-concurrency-and-memory-pitfalls",
     "slug": "dualcore-concurrency-and-memory-pitfalls",
     "date": "2026-12-19",
@@ -271,7 +271,7 @@ export const POSTS = [
   },
   {
     "title": "偶发故障的取证方法：采样捕获概率、观测扰动与零事件结论的统计含义",
-    "shortTitle": "",
+    "shortTitle": "偶发故障统计取证与观测扰动",
     "url": "/posts/2026/12/intermittent-fault-forensics",
     "slug": "intermittent-fault-forensics",
     "date": "2026-12-07",
@@ -292,7 +292,7 @@ export const POSTS = [
   },
   {
     "title": "8 位校验的漏检与状态字误判：假故障的成因、量化与三层防御",
-    "shortTitle": "",
+    "shortTitle": "8 位校验漏检与三层防御",
     "url": "/posts/2026/12/crc8-escapes-and-false-alarms",
     "slug": "crc8-escapes-and-false-alarms",
     "date": "2026-12-07",
@@ -313,7 +313,7 @@ export const POSTS = [
   },
   {
     "title": "把嵌入式 C 搬到电脑上测：接缝、故障注入与主机/目标差异",
-    "shortTitle": "",
+    "shortTitle": "主机侧 C 单元测试与接缝",
     "url": "/posts/2026/11/host-side-testing",
     "slug": "host-side-testing",
     "date": "2026-11-27",
@@ -333,7 +333,7 @@ export const POSTS = [
   },
   {
     "title": "USB 主机取 UVC 视频：描述符、等时调度与整帧重组",
-    "shortTitle": "",
+    "shortTitle": "USB 主机取 UVC 视频基础",
     "url": "/posts/2026/11/usb-uvc-basics",
     "slug": "usb-uvc-basics",
     "date": "2026-11-26",
@@ -353,7 +353,7 @@ export const POSTS = [
   },
   {
     "title": "链接脚本与内存布局：从启动搬运到缓存一致性",
-    "shortTitle": "",
+    "shortTitle": "链接脚本、内存与缓存一致性",
     "url": "/posts/2026/11/linker-and-memory",
     "slug": "linker-and-memory",
     "date": "2026-11-25",
@@ -373,7 +373,7 @@ export const POSTS = [
   },
   {
     "title": "RTOS 任务划分与实时性：优先级、抖动与过载时的取舍",
-    "shortTitle": "",
+    "shortTitle": "RTOS 任务划分与实时性基础",
     "url": "/posts/2026/11/rtos-priority",
     "slug": "rtos-priority",
     "date": "2026-11-24",
@@ -393,7 +393,7 @@ export const POSTS = [
   },
   {
     "title": "掉电安全的参数存储：一步步推出 A/B 双槽",
-    "shortTitle": "",
+    "shortTitle": "掉电安全参数存储与 A/B 双槽",
     "url": "/posts/2026/11/ab-flash-param",
     "slug": "ab-flash-param",
     "date": "2026-11-23",
@@ -412,7 +412,7 @@ export const POSTS = [
   },
   {
     "title": "CAN-FD 实战拆解：位时序、总线效率与故障边界",
-    "shortTitle": "",
+    "shortTitle": "CAN-FD 位时序与故障边界",
     "url": "/posts/2026/11/canfd-basics",
     "slug": "canfd-basics",
     "date": "2026-11-22",
