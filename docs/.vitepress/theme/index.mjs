@@ -6,6 +6,7 @@ import ArticleBanner from './components/ArticleBanner.mjs'
 import ArticleRelated from './components/ArticleRelated.mjs'
 import MermaidDiagram from './components/MermaidDiagram.mjs'
 import MermaidLightbox from './components/MermaidLightbox.mjs'
+import BootFlowAnimator from './components/BootFlowAnimator.mjs'
 import './custom.css'
 
 export default {
@@ -21,5 +22,6 @@ export default {
     app.component('LayeredAtlas', LayeredAtlas)
     app.component('DictionaryBrowser', DictionaryBrowser)
     app.component('MermaidDiagram', MermaidDiagram)
+    app.component('BootFlowAnimator', BootFlowAnimator)
   }
 }

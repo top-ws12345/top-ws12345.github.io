@@ -183,6 +183,27 @@ export const POSTS = [
     "diagrams": 3
   },
   {
+    "title": "高性能嵌入式 MCU 冷启动与内存搬运全景：核心名词、主流范式与多核装载实战",
+    "shortTitle": "MCU 冷启动与内存搬运全景",
+    "url": "/posts/2026/12/mcu-cold-boot-and-memory-relocation",
+    "slug": "mcu-cold-boot-and-memory-relocation",
+    "date": "2026-12-19",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "冷启动",
+      "BootROM",
+      "内存搬运",
+      "XIP",
+      "TCM",
+      "非对称双核"
+    ],
+    "summary": "系统抽象高性能多核 MCU 从上电复位到 RTOS 与从核闭环就绪的 8 阶段启动与五路内存搬运链路，梳理核心工程名词、对比业界三类主流启动范式，并给出定量搬运模型、共享总线复用边界与交互式动图演示。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
     "title": "上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离",
     "shortTitle": "上位机—MCU—电机全链路打通",
     "url": "/posts/2026/12/host-mcu-motor-end-to-end-bringup",
