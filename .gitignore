@@ -1,0 +1,11 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+_site/
+.jekyll-cache/
+.sass-cache/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

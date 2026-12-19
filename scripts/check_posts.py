@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""博客发布前自动自检脚本。
-
-检查项目：
-1. Front matter 必填字段（layout / title / date / categories / tags / summary）与合法性；
-2. categories 是否属于 _data/topics.yml 定义的规范五大支柱；
-3. 发布日期是否晚于当前本地日期（Jekyll 默认不发布未来日期文章）；
-4. 脱敏红线扫描（内网 IP、密钥/令牌特征、常见泄漏模式）；
-5. 渲染格式隐患检查（正文成对半角 ~ 触发删除线、裸 LaTeX $ 符号）；
-6. 进阶深度检查（--strict 模式下启用：至少 2 张 Mermaid 图、无禁用口语词、含“不适用的情形”与“参考资料”）。
-
-用法：
-  python scripts/check_posts.py
-  python scripts/check_posts.py --post _posts/2026-12-19-xxx.md --strict
-"""
+"""博客发布前自动自检脚本（适配 VitePress docs/posts 结构）。"""
 
 from __future__ import annotations
 
@@ -24,12 +11,18 @@ import sys
 from typing import List, Tuple
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-POSTS_DIR = ROOT / "_posts"
-TOPICS_FILE = ROOT / "_data" / "topics.yml"
+POSTS_DIR = ROOT / "docs" / "posts"
 
-REQUIRED_FIELDS = ("layout", "title", "date", "categories", "tags", "summary")
+REQUIRED_FIELDS = ("title", "date", "categories", "layer", "tags", "summary")
+ALLOWED_TOPICS = [
+    "实时系统与架构",
+    "通信与协议",
+    "存储与可靠性",
+    "调试与测试方法",
+    "工程治理与 AI 研发",
+]
+ALLOWED_LAYERS = {"L1", "L2", "L3", "L4", "L5"}
 
-# 通用脱敏红线（不包含任何特定项目名词，仅检测结构化敏感特征）
 SENSITIVE_PATTERNS: List[Tuple[str, str]] = [
     (r"\b192\.168\.\d{1,3}\.\d{1,3}\b", "疑似内网 IPv4 (192.168.x.x)"),
     (r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "疑似内网 IPv4 (10.x.x.x)"),
@@ -40,17 +33,7 @@ SENSITIVE_PATTERNS: List[Tuple[str, str]] = [
     (r"(?i)(app_secret|refresh_token)\s*[:=]\s*['\"]?[A-Za-z0-9\-_]{8,}", "疑似明文凭据配置"),
 ]
 
-# 专业书面语体禁用口语词（仅在 --strict 下阻断，默认输出提示）
-COLLOQUIAL_PATTERN = re.compile(
-    r"(踩坑|磨人|搞定|别指望|很简单|大家都知道|！)"
-)
-
-
-def load_allowed_topics() -> List[str]:
-    if not TOPICS_FILE.exists():
-        return []
-    text = TOPICS_FILE.read_text(encoding="utf-8")
-    return re.findall(r'^-\s+id:\s*"([^"]+)"', text, re.M)
+COLLOQUIAL_PATTERN = re.compile(r"(踩坑|磨人|搞定|别指望|很简单|大家都知道|！)")
 
 
 def split_front_matter(text: str) -> Tuple[str, str]:
@@ -73,11 +56,15 @@ def strip_code_blocks(body: str) -> str:
     return re.sub(r"```.*?```", "", body, flags=re.S)
 
 
-def check_file(path: pathlib.Path, allowed_topics: List[str], strict: bool) -> Tuple[List[str], List[str]]:
+def check_file(path: pathlib.Path, strict: bool) -> Tuple[List[str], List[str]]:
     errors: List[str] = []
     warnings: List[str] = []
+    raw = path.read_bytes()
+    if raw.startswith(b"%TSD-Header"):
+        errors.append("检测到加密密文头 %TSD-Header，禁止提交")
+        return errors, warnings
 
-    text = path.read_text(encoding="utf-8")
+    text = raw.decode("utf-8")
     fm_text, body = split_front_matter(text)
     if not fm_text:
         errors.append("缺少 YAML front matter")
@@ -88,15 +75,14 @@ def check_file(path: pathlib.Path, allowed_topics: List[str], strict: bool) -> T
         if not fm.get(field):
             errors.append(f"front matter 缺少必填字段: {field}")
 
-    if fm.get("layout") != "post-diagram":
-        warnings.append(f"layout 为 {fm.get('layout')!r}，建议使用 'post-diagram' 以启用 Mermaid 与导航")
+    if fm.get("layer") and fm["layer"] not in ALLOWED_LAYERS:
+        errors.append(f"架构层 {fm['layer']!r} 不合法（允许: L1-L5）")
 
     cat = fm.get("categories", "")
     cat_items = [c.strip().strip('"').strip("'") for c in cat.strip("[]").split(",") if c.strip()]
-    if allowed_topics:
-        for c in cat_items:
-            if c not in allowed_topics:
-                errors.append(f"分类 {c!r} 不在 _data/topics.yml 白名单中（允许: {', '.join(allowed_topics)}）")
+    for c in cat_items:
+        if c not in ALLOWED_TOPICS:
+            errors.append(f"分类 {c!r} 不在五大支柱白名单中")
 
     date_str = fm.get("date", "")
     m_date = re.match(r"^(\d{4}-\d{2}-\d{2})", date_str)
@@ -105,22 +91,19 @@ def check_file(path: pathlib.Path, allowed_topics: List[str], strict: bool) -> T
     else:
         post_date = dt.date.fromisoformat(m_date.group(1))
         if post_date > dt.date.today():
-            errors.append(f"文章日期 {post_date} 晚于今日 {dt.date.today()}（Jekyll 将跳过发布）")
+            errors.append(f"文章日期 {post_date} 晚于今日 {dt.date.today()}")
 
     for pattern, desc in SENSITIVE_PATTERNS:
         if re.search(pattern, text):
             errors.append(f"命中脱敏红线: {desc}")
 
     prose = strip_code_blocks(body)
-
-    # 检查成对半角波浪号（kramdown 删除线隐患）
     if re.search(r"~[^~\n]+~", prose):
-        errors.append("正文包含成对半角 '~'，会被 Markdown 渲染为删除线，请改用 '至' 或 '–'")
+        errors.append("正文包含成对半角 '~'，请改用 '至' 或 '–'")
 
-    # 检查正文裸 LaTeX 数学定界符（站点未启用 MathJax）
     non_code_prose = re.sub(r"`[^`\n]+`", "", prose)
     if re.search(r"\$\$|\$[^$\s][^$\n]*\$", non_code_prose):
-        errors.append("正文包含裸 LaTeX 数学语法 ($...$)，站点未加载 MathJax，请改用纯文本或代码块公式")
+        errors.append("正文包含裸 LaTeX 数学语法 ($...$)，请改用纯文本或代码块公式")
 
     mermaids = re.findall(r"```mermaid\s*\n(.*?)```", body, re.S)
     if len(mermaids) < 2:
@@ -144,16 +127,11 @@ def check_file(path: pathlib.Path, allowed_topics: List[str], strict: bool) -> T
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="检查博客文章元数据、脱敏红线与格式规范")
-    parser.add_argument("--post", action="append", help="指定单个或多个文章路径（默认检查全部 _posts/*.md）")
-    parser.add_argument("--strict", action="store_true", help="启用进阶文章严格模式（语体、图表数、必含章节）")
+    parser.add_argument("--post", action="append", help="指定单个或多个文章路径")
+    parser.add_argument("--strict", action="store_true", help="启用进阶文章严格模式")
     args = parser.parse_args()
 
-    allowed_topics = load_allowed_topics()
-    if args.post:
-        targets = [pathlib.Path(p) for p in args.post]
-    else:
-        targets = sorted(POSTS_DIR.glob("*.md"))
-
+    targets = [pathlib.Path(p) for p in args.post] if args.post else sorted(POSTS_DIR.rglob("*.md"))
     if not targets:
         print("未找到待检查的文章。")
         return 1
@@ -161,11 +139,12 @@ def main() -> int:
     total_errors = 0
     total_warnings = 0
     for path in targets:
-        errs, warns = check_file(path, allowed_topics, args.strict)
+        errs, warns = check_file(path, args.strict)
         total_errors += len(errs)
         total_warnings += len(warns)
         status = "PASS" if not errs else "FAIL"
-        print(f"[{status}] {path.relative_to(ROOT) if path.is_absolute() else path}")
+        rel = path.relative_to(ROOT) if path.is_absolute() else path
+        print(f"[{status}] {rel}")
         for e in errs:
             print(f"  ERROR: {e}")
         for w in warns:

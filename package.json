@@ -1,0 +1,17 @@
+{
+  "name": "embedded-kb-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "面向有经验嵌入式工程师的分层工程知识库与可复用手册（VitePress）",
+  "scripts": {
+    "docs:sync": "python scripts/gen_site_data.py",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.3"
+  }
+}
