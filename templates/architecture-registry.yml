@@ -1,0 +1,81 @@
+# 嵌入式固件模块分层架构登记表（通用最小模板）
+# 用法：将本文件复制到新固件项目的 Build/architecture.yml，配合静态依赖检查脚本使用。
+# 原则：先登记模块与允许依赖，再编写业务代码；违规基线只允许缩小，不允许追加。
+
+version: 1
+
+layers:
+  APP:
+    description: "应用业务与顶层编排"
+    may_depend: [ALG, SVC, DEV, CFG, BASE]
+  ALG:
+    description: "纯控制/信号算法（只依赖基础库，确保可在主机侧独立编译测试）"
+    may_depend: [BASE]
+  SVC:
+    description: "系统服务（状态机、故障管理、参数持久、通信协议编排）"
+    may_depend: [DEV, CFG_VIEW, BASE]
+  DEV:
+    description: "设备抽象层（执行器、传感器、存储芯片等，不保存全局单例）"
+    may_depend: [DRV, CFG_VIEW, BASE]
+  DRV:
+    description: "总线与外设驱动接口"
+    may_depend: [BASE]
+  CFG_VIEW:
+    description: "只读配置视图（向中低层暴露产品标识、通道数等只读元信息）"
+    may_depend: [BASE]
+  CFG:
+    description: "板级与产品配置装配（仅对 APP 与 CFG 可见）"
+    may_depend: [CFG_VIEW, BASE]
+  BASE:
+    description: "平台无关基础类型、错误码、数据结构与 OSAL 抽象（零出边）"
+    may_depend: []
+
+modules:
+  - name: BASE_CORE
+    layer: BASE
+    status: implemented          # implemented / partial / planned
+    paths:
+      - Common/Base/
+    deps: []
+    tests:
+      - Tests/base/test_base_native.py
+
+  - name: CFG_VIEW_MOD
+    layer: CFG_VIEW
+    status: implemented
+    paths:
+      - Common/ConfigView/
+    deps: [BASE_CORE]
+    tests:
+      - Tests/config/test_cfg_view_native.py
+
+  - name: ALG_CONTROL
+    layer: ALG
+    status: implemented
+    paths:
+      - Common/Algo/Control/
+    deps: [BASE_CORE]
+    tests:
+      - Tests/algo/test_control_golden.py
+
+  - name: DEV_STORAGE
+    layer: DEV
+    status: partial
+    paths:
+      - Common/Device/Storage/
+    deps: [BASE_CORE]
+    tests: []
+
+  - name: SVC_PARAM
+    layer: SVC
+    status: implemented
+    paths:
+      - Common/Service/Param/
+    deps: [DEV_STORAGE, CFG_VIEW_MOD, BASE_CORE]
+    tests:
+      - Tests/service/test_param_ab_native.py
+    contract:
+      public: [Common/Service/Param/Inc/svc_param.h]
+      context:
+        isr_safe: false
+        may_block: true

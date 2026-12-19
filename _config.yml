@@ -1,18 +1,24 @@
-title: 嵌入式学习笔记
-description: 面向有经验工程师的嵌入式技术栈拆解：通信、存储、RTOS、内存、USB。只讲通用原理与设计取舍，不涉及任何项目细节。
+title: 嵌入式工程知识库
+description: 面向有经验工程师的嵌入式技术栈拆解与可复用工程手册：架构、通信、存储、调试测试与 AI 研发治理。只讲通用原理与设计取舍，不涉及任何项目细节。
 lang: zh-CN
 theme: minima
 timezone: Asia/Shanghai
 markdown: kramdown
+permalink: /posts/:year/:month/:title/
+
 minima:
   skin: auto
   date_format: "%Y-%m-%d"
 
 header_pages:
-  - about.md
+  - pages/topics.md
+  - pages/playbooks.md
+  - pages/tags.md
+  - pages/about.md
 
-# 交接说明和写作模板放在仓库里，但不生成到网站上
+# 维护文档、写作模板与检查脚本保存在仓库中，但不构建到线上站点
 exclude:
-  - HANDOVER.md
   - README.md
-  - _drafts_template.md
+  - docs/
+  - scripts/
+  - templates/

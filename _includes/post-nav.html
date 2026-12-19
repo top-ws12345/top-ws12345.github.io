@@ -1,0 +1,32 @@
+<div class="kb-post-footer">
+  {% if page.categories.size > 0 or page.tags.size > 0 %}
+  <div class="kb-post-tags">
+    {% for cat in page.categories %}
+      {% assign topic_obj = site.data.topics | where: "id", cat | first %}
+      {% if topic_obj %}
+        <a class="kb-pill" href="{{ '/topics/#' | append: topic_obj.slug | relative_url }}">专题：{{ cat }}</a>
+      {% else %}
+        <span class="kb-pill">{{ cat }}</span>
+      {% endif %}
+    {% endfor %}
+    {% for tag in page.tags %}
+      <a class="kb-tag-chip" href="{{ '/tags/#' | append: tag | relative_url }}">#{{ tag }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="kb-pager">
+    <div>
+      {% if page.previous.url %}
+        <span>上一篇</span><br>
+        <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+      {% endif %}
+    </div>
+    <div class="kb-pager-next">
+      {% if page.next.url %}
+        <span>下一篇</span><br>
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
