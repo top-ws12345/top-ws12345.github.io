@@ -5,7 +5,7 @@
     <link>https://top-ws12345.github.io/</link>
     <description>面向有经验嵌入式工程师的 L1-L5 分层技术图谱、离线字典式检索与可复用工程手册。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 18:21:10 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 18:27:34 +0800</lastBuildDate>
     <atom:link href="https://top-ws12345.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>嵌入式 AI Skill 工程化：高危护栏、防幻觉门禁与多 Agent 并行协同</title>
@@ -69,7 +69,7 @@
       <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/mcu-cold-boot-and-memory-relocation</guid>
       <pubDate>Sat, 19 Dec 2026 12:00:00 +0800</pubDate>
       <category>L2 实时系统与架构</category>
-      <description>系统抽象高性能多核 MCU 从上电复位到 RTOS 与从核闭环就绪的 8 阶段启动与五路内存搬运链路，梳理核心工程名词、对比业界三类主流启动范式，并给出定量搬运模型、共享总线复用边界与交互式动图演示。</description>
+      <description>以交互动图与六张架构图拆解高性能双核 MCU 从上电复位到 RTOS 与从核闭环就绪的 8 阶段搬运链路，精炼核心启动名词、业界三类主流启动范式、定量耗时模型与失效边界。</description>
     </item>
     <item>
       <title>上位机—MCU—电机全链路打通指南：分层契约、逐段验收与联调失效隔离</title>
