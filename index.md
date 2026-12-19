@@ -31,10 +31,10 @@ title: 嵌入式工程知识库
       <div class="kb-card-title">
         <a href="{{ '/playbooks/' | relative_url }}">工程复用手册</a>
       </div>
-      <p class="kb-card-desc">可直接复用到新项目的发布门禁清单、上板安全检查表、AI Skill 守则与公开写作脱敏清单。</p>
+      <p class="kb-card-desc">可直接复用到新项目的发布门禁、上板安全、AI Skill 安装与设计、端到端 Bring-up 及脱敏清单。</p>
     </div>
     <div class="kb-card-meta">
-      4 套通用清单 &middot; <a href="{{ '/playbooks/' | relative_url }}">打开手册 &rarr;</a>
+      6 套通用清单 &middot; <a href="{{ '/playbooks/' | relative_url }}">打开手册 &rarr;</a>
     </div>
   </div>
 </div>

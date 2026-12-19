@@ -25,7 +25,7 @@
    python scripts/check_posts.py --post _posts/YYYY-MM-DD-english-slug.md --strict
    python scripts/check_posts.py
    ```
-4. **人工脱敏终检**：逐条核对 `pages/playbooks.md` 第 4 节脱敏清单，确保换行业读者依然读懂且无法反推任何具体产品。
+4. **人工脱敏终检**：逐条核对 `pages/playbooks.md` 中的"公开技术文档脱敏自检清单"，确保换行业读者依然读懂且无法反推任何具体产品。
 5. **按明确路径提交并推送**：
    ```bash
    git add _posts/YYYY-MM-DD-english-slug.md
