@@ -41,6 +41,106 @@ export const LAYERS = [
 
 export const POSTS = [
   {
+    "title": "编译优化从 -O0 切至 -O2：嵌入式内存与时序失效隔离",
+    "shortTitle": "编译优化 -O0 切 -O2 失效隔离",
+    "url": "/posts/2026/12/o0-to-o2-embedded-pitfalls",
+    "slug": "o0-to-o2-embedded-pitfalls",
+    "date": "2026-12-26",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "编译优化",
+      "volatile",
+      "Cache一致性",
+      "DMA",
+      "内存屏障"
+    ],
+    "summary": "拆解嵌入式固件从 -O0 切换至 -O2 后引发失效的四类根因路径，给出寄存器、跨核共享内存与 DMA 缓冲区的正反例对照与四步安全迁移流水线。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "多模式控制的热切换钳位与安全急停防死锁",
+    "shortTitle": "模式热切换钳位与急停防死锁",
+    "url": "/posts/2026/12/mode-hot-switch-and-safe-estop",
+    "slug": "mode-hot-switch-and-safe-estop",
+    "date": "2026-12-26",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "状态机",
+      "模式热切换",
+      "安全急停",
+      "故障诊断",
+      "运动控制"
+    ],
+    "summary": "拆解运动控制系统中模式热切换引发的目标跳变与超限卡死，以及过度收紧启动门控导致的“静音急停死锁”，给出投影钳位与留痕急停的状态机设计准则。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "真机假故障隔离：自动化测试时序竞态与调试探针引脚残留",
+    "shortTitle": "测试时序竞态与探针引脚残留",
+    "url": "/posts/2026/12/hw-test-race-and-probe-pin-lock",
+    "slug": "hw-test-race-and-probe-pin-lock",
+    "date": "2026-12-26",
+    "category": "调试与测试方法",
+    "layer": "L4",
+    "tags": [
+      "自动化测试",
+      "时序竞态",
+      "J-Link",
+      "调试探针",
+      "故障归因"
+    ],
+    "summary": "拆解两类极易让固件背锅的真机假故障：测试脚本切模式前的异步指令覆盖竞态，以及调试探针烧录后未释放复用引脚引发的邻近芯片异常，给出三层归因法。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "CAN-FD 持续 Bus-Off 秒级定界：从错误计数到物理层二分排查",
+    "shortTitle": "CAN-FD Bus-Off 秒级定界",
+    "url": "/posts/2026/12/canfd-busoff-rapid-triage",
+    "slug": "canfd-busoff-rapid-triage",
+    "date": "2026-12-26",
+    "category": "通信与协议",
+    "layer": "L3",
+    "tags": [
+      "CAN-FD",
+      "Bus-Off",
+      "故障排查",
+      "错误计数器",
+      "局部容错"
+    ],
+    "summary": "外设接上总线却通信无响应时，如何读取错误计数器与 Bus-Off 速率在十秒内切分软件协议与物理层根因，并避免局部离线节点拖垮整机状态机。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "A/B 分区固件试运行与看门狗自动回滚状态机",
+    "shortTitle": "A/B 固件试运行与自动回滚",
+    "url": "/posts/2026/12/ab-ota-trial-rollback",
+    "slug": "ab-ota-trial-rollback",
+    "date": "2026-12-26",
+    "category": "存储与可靠性",
+    "layer": "L1",
+    "tags": [
+      "Bootloader",
+      "A/B分区",
+      "OTA",
+      "自动回滚",
+      "AES加密"
+    ],
+    "summary": "用三张彩色流程图拆解二级 Bootloader 的 A/B 试运行计数、看门狗防变砖回滚状态机与加密固件头校验边界，三分钟建立掉电安全 OTA 的最小可行模型。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
     "title": "嵌入式 AI Skill 工程化：高危护栏、防幻觉门禁与多 Agent 并行协同",
     "shortTitle": "AI Skill 工程化与协同",
     "url": "/posts/2026/12/ai-skill-engineering-lifecycle",
