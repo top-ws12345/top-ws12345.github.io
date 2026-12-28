@@ -41,6 +41,68 @@ export const LAYERS = [
 
 export const POSTS = [
   {
+    "title": "结构体字节对齐、成员重排与跨平台通信解包错位",
+    "shortTitle": "结构体字节对齐与跨平台序列化",
+    "url": "/posts/2026/12/struct-alignment-padding-and-serialization",
+    "slug": "struct-alignment-padding-and-serialization",
+    "date": "2026-12-28",
+    "category": "通信与协议",
+    "layer": "L3",
+    "tags": [
+      "字节对齐",
+      "结构体填充",
+      "序列化",
+      "通信协议",
+      "非对齐访存",
+      "C语言"
+    ],
+    "summary": "拆解 C 结构体中相同字段不同排列顺序导致 sizeof 差异的硬件与 ABI 根因，分析裸强转解包跨平台错位机理、慎用 __packed 的非对齐访存代价，并给出显式小端序列化与静态断言防线。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "SPI 片选上电微秒级毛刺与 GPIO 寄存器原子初始化时序",
+    "shortTitle": "SPI 片选毛刺与 GPIO 寄存器时序",
+    "url": "/posts/2026/12/spi-cs-glitch-and-gpio-registers",
+    "slug": "spi-cs-glitch-and-gpio-registers",
+    "date": "2026-12-28",
+    "category": "通信与协议",
+    "layer": "L3",
+    "tags": [
+      "SPI",
+      "GPIO寄存器",
+      "片选毛刺",
+      "外设初始化",
+      "中断解耦"
+    ],
+    "summary": "从 SPI 片选机制与 GPIO 内部核心寄存器含义由浅入深拆解，剖析先配输出方向再拉高片选引发微秒级低电平毛刺的根因，给出原子初始化顺序、硬件上拉兜底与中断信号量解耦方案。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "ICache 与 DCache 原理精讲：清缓存未按缓存行对齐的崩溃与数据污染",
+    "shortTitle": "Cache 原理与缓存行对齐防线",
+    "url": "/posts/2026/12/cache-basics-and-line-alignment-pitfalls",
+    "slug": "cache-basics-and-line-alignment-pitfalls",
+    "date": "2026-12-28",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "ICache",
+      "DCache",
+      "Cache一致性",
+      "CacheLine对齐",
+      "DMA",
+      "Bootloader"
+    ],
+    "summary": "由浅入深讲清指令缓存（ICache）与数据缓存（DCache）的定义、作用与 Clean/Invalidate 核心用法，再剖析缓存行整行刷写机制下非对齐操作引发的断言崩溃与相邻变量污染，给出三步工程防线。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
     "title": "编译优化从 -O0 切至 -O2：嵌入式内存与时序失效隔离",
     "shortTitle": "编译优化 -O0 切 -O2 失效隔离",
     "url": "/posts/2026/12/o0-to-o2-embedded-pitfalls",
