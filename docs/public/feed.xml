@@ -5,8 +5,16 @@
     <link>https://top-ws12345.github.io/</link>
     <description>面向有经验嵌入式工程师的 L1-L5 分层技术图谱、离线字典式检索与可复用工程手册。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 18:02:26 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 15:47:05 +0800</lastBuildDate>
     <atom:link href="https://top-ws12345.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SEGGER RTT 实时调试全拆解：共享内存原理、多通道用法与三大实战防线</title>
+      <link>https://top-ws12345.github.io/posts/2026/12/segger-rtt-realtime-debug-and-pitfalls</link>
+      <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/segger-rtt-realtime-debug-and-pitfalls</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0800</pubDate>
+      <category>L4 调试与测试方法</category>
+      <description>从串口阻塞打印破坏实时性的观测扰动切入，由浅入深拆解 SEGGER RTT 共享 SRAM 环形缓冲原理、多通道日志与交互用法，以及拔探针死锁、DCache 缓存隔离与中断重入三大工程防线。</description>
+    </item>
     <item>
       <title>结构体字节对齐、成员重排与跨平台通信解包错位</title>
       <link>https://top-ws12345.github.io/posts/2026/12/struct-alignment-padding-and-serialization</link>

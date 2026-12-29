@@ -41,6 +41,27 @@ export const LAYERS = [
 
 export const POSTS = [
   {
+    "title": "SEGGER RTT 实时调试全拆解：共享内存原理、多通道用法与三大实战防线",
+    "shortTitle": "SEGGER RTT 原理、用法与三大避坑",
+    "url": "/posts/2026/12/segger-rtt-realtime-debug-and-pitfalls",
+    "slug": "segger-rtt-realtime-debug-and-pitfalls",
+    "date": "2026-12-29",
+    "category": "调试与测试方法",
+    "layer": "L4",
+    "tags": [
+      "SEGGER RTT",
+      "J-Link",
+      "SWD调试",
+      "实时日志",
+      "DCache",
+      "观测扰动"
+    ],
+    "summary": "从串口阻塞打印破坏实时性的观测扰动切入，由浅入深拆解 SEGGER RTT 共享 SRAM 环形缓冲原理、多通道日志与交互用法，以及拔探针死锁、DCache 缓存隔离与中断重入三大工程防线。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
     "title": "结构体字节对齐、成员重排与跨平台通信解包错位",
     "shortTitle": "结构体字节对齐与跨平台序列化",
     "url": "/posts/2026/12/struct-alignment-padding-and-serialization",
