@@ -41,6 +41,69 @@ export const LAYERS = [
 
 export const POSTS = [
   {
+    "title": "少写一个字母 f，单片机算力为何直接飙满？单精度 FPU 与隐式 double 升级避坑指南",
+    "shortTitle": "少写字母 f 触发软浮点与 FPU 避坑",
+    "url": "/posts/2026/12/mcu-float-double-promotion-pitfall",
+    "slug": "mcu-float-double-promotion-pitfall",
+    "date": "2026-12-30",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "C语言",
+      "FPU",
+      "软浮点",
+      "单片机",
+      "编译告警",
+      "性能优化"
+    ],
+    "summary": "在带单精度硬件浮点单元（FPU）的单片机中，一个不带 f 后缀的浮点常量（如 0.5）会按 C 语言规则触发隐式 double 升级，使硬件单周期乘法退化为慢数十倍的软件模拟库调用。本文讲清背后机理，并给出编译告警拦截、数学库替换与无 FPU 核定点优化方案。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "MCU Flash 只剩 2KB 怎么办？从编译选项、Map 定位到内存段的固件瘦身三板斧",
+    "shortTitle": "MCU Flash 瘦身三板斧与内存段拆解",
+    "url": "/posts/2026/12/mcu-flash-size-optimization-guide",
+    "slug": "mcu-flash-size-optimization-guide",
+    "date": "2026-12-30",
+    "category": "实时系统与架构",
+    "layer": "L2",
+    "tags": [
+      "Flash优化",
+      "链接脚本",
+      "Map文件",
+      "编译优化",
+      "ELF段",
+      "单片机"
+    ],
+    "summary": "当单片机编译突然报 Flash 溢出时，不必急着换芯片或硬删业务代码。本文用通俗类比拆清 .text/.rodata/.data/.bss 到底谁占 Flash、谁占 RAM，并给出一套从编译裁剪、.map 定位大户到代码减脂的通用瘦身三板斧。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
+    "title": "以太网 PHY 自协商科普：网口灯亮却卡成幻灯片，为何绝不能单边写死百兆全双工",
+    "shortTitle": "以太网 PHY 自协商原理与双工不匹配",
+    "url": "/posts/2026/12/ethernet-phy-autonegotiation-and-duplex-mismatch",
+    "slug": "ethernet-phy-autonegotiation-and-duplex-mismatch",
+    "date": "2026-12-30",
+    "category": "通信与协议",
+    "layer": "L3",
+    "tags": [
+      "以太网",
+      "PHY芯片",
+      "自协商",
+      "双工不匹配",
+      "MDIO",
+      "IEEE802.3"
+    ],
+    "summary": "从网口绿灯常亮、Ping 通正常却在大流量时严重丢包的经典现象切入，用通俗视角拆解以太网 PHY 快速链路脉冲（FLP）、并行检测回退半双工酿成双工不匹配的完整机理，并给出基于 IEEE 802.3 标准寄存器 ANAR 与 ANLPAR 的跨芯片通用驱动写法。",
+    "series": "",
+    "seriesOrder": null,
+    "diagrams": 3
+  },
+  {
     "title": "SEGGER RTT 实时调试全拆解：共享内存原理、多通道用法与三大实战防线",
     "shortTitle": "SEGGER RTT 原理、用法与三大避坑",
     "url": "/posts/2026/12/segger-rtt-realtime-debug-and-pitfalls",
