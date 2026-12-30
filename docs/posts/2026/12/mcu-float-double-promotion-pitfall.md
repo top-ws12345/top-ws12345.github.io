@@ -117,10 +117,7 @@ flowchart TD
     T3 --> T4["用 DWT->CYCCNT 或示波器<br/>实测改造前后周期对比"]:::green
 ```
 
-改造完成后，用 3 个快速动作验证效果：
-- **静态清零**：开启 `-Wdouble-promotion` 后编译输出 0 条相关告警。
-- **符号核查**：在 `.map` 或 `nm` 输出中，确认不需要双精度的模块不再引入 `__aeabi_dmul` / `__aeabi_dadd` / `__aeabi_f2d`。
-- **周期实测**：用 Cortex-M 内置的 `DWT->CYCCNT` 周期计数器（或翻转一根空闲引脚接示波器），实测目标控制函数耗时，确认高频中断周期充裕。
+现在可以直接往你手头工程的编译参数里加上 `-Wdouble-promotion` 重编一遍，再顺手查一次 `arm-none-eabi-nm firmware.elf | grep __aeabi_d`，很多老项目里都能当场扫出好几处意想不到的隐式 `double`。
 
 ---
 
