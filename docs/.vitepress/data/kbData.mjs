@@ -41,7 +41,7 @@ export const LAYERS = [
 
 export const POSTS = [
   {
-    "title": "嵌入式通信负荷与有效带宽红线：为什么 70% 就幽灵堵车，整点齐发 30% 也能炸？",
+    "title": "嵌入式通信负荷与有效带宽红线：协议开销、排队论拐点与发送相位错峰",
     "shortTitle": "通信负荷、有效带宽与负载率红线",
     "url": "/posts/2026/12/embedded-bus-load-and-bandwidth-budget",
     "slug": "embedded-bus-load-and-bandwidth-budget",
@@ -56,13 +56,13 @@ export const POSTS = [
       "排队延迟",
       "相位错峰"
     ],
-    "summary": "用高速公路幽灵堵车与排队倍率实算拆透总线负载率的非线性拐点，算清 4 字节小包的 95% 协议税浪费，并给出主流总线稳态红线与多节点相位错峰（Phase Offset）实战降载手段。",
+    "summary": "量化拆解嵌入式通信中物理标称速率、有效载荷吞吐与总线负载率的本质差异，用排队论倍率实算解释 70% 延迟拐点，并给出主流总线稳态红线与多节点发送相位错峰（Phase Offset）降载方法。",
     "series": "",
     "seriesOrder": null,
     "diagrams": 3
   },
   {
-    "title": "DMA、硬件 FIFO 与软件 RingBuffer 彻底分清：从总线争抢、突发水位到无锁空满判据",
+    "title": "DMA、硬件 FIFO 与软件 RingBuffer 彻底分清：三条时间尺度、总线争抢与无锁空满判据",
     "shortTitle": "DMA、FIFO 与 RingBuffer 彻底分清",
     "url": "/posts/2026/12/dma-fifo-and-ringbuffer-guide",
     "slug": "dma-fifo-and-ringbuffer-guide",
@@ -77,7 +77,7 @@ export const POSTS = [
       "空闲中断",
       "零丢包"
     ],
-    "summary": "用爆单拉面馆后厨拆清硬件 FIFO、DMA 与软件环形缓冲区（RingBuffer）各自解决的物理冲突：深入讲透 FIFO 触发水位与突发搬运、DMA 总线矩阵争抢、无锁单生产单消费空满判据，以及循环 DMA 零丢包接帧架构。",
+    "summary": "从 1 Mbps 每 10 微秒到达 1 字节的真实物理时间尺度切入，彻底拆清硬件 FIFO、DMA 控制器与软件环形缓冲区（RingBuffer）各自解决的物理冲突：覆盖 FIFO 水位突发、AHB 总线矩阵争抢、kfifo 无锁空满判据与循环 DMA 零丢包架构。",
     "series": "",
     "seriesOrder": null,
     "diagrams": 3

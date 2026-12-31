@@ -5,23 +5,23 @@
     <link>https://top-ws12345.github.io/</link>
     <description>面向有经验嵌入式工程师的 L1-L5 分层技术图谱、离线字典式检索与可复用工程手册。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 17:58:24 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:37:18 +0800</lastBuildDate>
     <atom:link href="https://top-ws12345.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>嵌入式通信负荷与有效带宽红线：为什么 70% 就幽灵堵车，整点齐发 30% 也能炸？</title>
+      <title>嵌入式通信负荷与有效带宽红线：协议开销、排队论拐点与发送相位错峰</title>
       <link>https://top-ws12345.github.io/posts/2026/12/embedded-bus-load-and-bandwidth-budget</link>
       <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/embedded-bus-load-and-bandwidth-budget</guid>
       <pubDate>Thu, 31 Dec 2026 12:00:00 +0800</pubDate>
       <category>L3 通信与协议</category>
-      <description>用高速公路幽灵堵车与排队倍率实算拆透总线负载率的非线性拐点，算清 4 字节小包的 95% 协议税浪费，并给出主流总线稳态红线与多节点相位错峰（Phase Offset）实战降载手段。</description>
+      <description>量化拆解嵌入式通信中物理标称速率、有效载荷吞吐与总线负载率的本质差异，用排队论倍率实算解释 70% 延迟拐点，并给出主流总线稳态红线与多节点发送相位错峰（Phase Offset）降载方法。</description>
     </item>
     <item>
-      <title>DMA、硬件 FIFO 与软件 RingBuffer 彻底分清：从总线争抢、突发水位到无锁空满判据</title>
+      <title>DMA、硬件 FIFO 与软件 RingBuffer 彻底分清：三条时间尺度、总线争抢与无锁空满判据</title>
       <link>https://top-ws12345.github.io/posts/2026/12/dma-fifo-and-ringbuffer-guide</link>
       <guid isPermaLink="true">https://top-ws12345.github.io/posts/2026/12/dma-fifo-and-ringbuffer-guide</guid>
       <pubDate>Thu, 31 Dec 2026 12:00:00 +0800</pubDate>
       <category>L3 通信与协议</category>
-      <description>用爆单拉面馆后厨拆清硬件 FIFO、DMA 与软件环形缓冲区（RingBuffer）各自解决的物理冲突：深入讲透 FIFO 触发水位与突发搬运、DMA 总线矩阵争抢、无锁单生产单消费空满判据，以及循环 DMA 零丢包接帧架构。</description>
+      <description>从 1 Mbps 每 10 微秒到达 1 字节的真实物理时间尺度切入，彻底拆清硬件 FIFO、DMA 控制器与软件环形缓冲区（RingBuffer）各自解决的物理冲突：覆盖 FIFO 水位突发、AHB 总线矩阵争抢、kfifo 无锁空满判据与循环 DMA 零丢包架构。</description>
     </item>
     <item>
       <title>少写一个字母 f，单片机算力为何直接飙满？单精度 FPU 与隐式 double 升级避坑指南</title>
